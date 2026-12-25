@@ -138,7 +138,7 @@ block "add y to z"
 accept done
 ```
 
-A move to the block goes to its `start` state. `exit` marks a state the block is left from, and after the arrow is where control goes, outside. An exit can carry another name: `exit yes as "they match" -> next`. Names inside a block are its own, so both this block and the machine can have a `done`; from inside, `/done` is the machine's.
+A move to the block goes to its `start` state. When that state is inside a block within it, and is not where the inner block starts, the first line says so: `block outer starts at inner/begin`. `exit` marks a state the block is left from, and after the arrow is where control goes, outside. An exit can carry another name: `exit yes as "they match" -> next`. Names inside a block are its own, so both this block and the machine can have a `done`; from inside, `/done` is the machine's.
 
 ## In the app
 

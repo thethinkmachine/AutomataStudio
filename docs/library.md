@@ -83,7 +83,7 @@ the DFA needs. The NFA has only the moves your words use. Words search these two
 machine only: a pushdown automaton, a Büchi automaton or a Turing machine cannot be found
 from a word list.
 
-**Pasting a machine code** (the one-line form from **Copy Machine Code**, or a Turing
+**Pasting a machine code** (the one-line form from **Share → Code and other formats**, or a Turing
 machine in standard notation like `1RB1LB_1LA1RZ`) finds that exact machine, whatever
 its states are named.
 

@@ -367,14 +367,14 @@ please cite it. GitHub's **"Cite this repository"** button (from
   author  = {Chaubey, Shreyan},
   title   = {{AutomataStudio}: An {IDE} for Designing, Simulating and Analysing Automata},
   year    = {2026},
-  version = {4.0.0},
+  version = {4.0.1},
   url     = {https://github.com/thethinkmachine/AutomataStudio},
   note    = {Software}
 }
 ```
 
 > Chaubey, S. (2026). *AutomataStudio: An IDE for designing, simulating and analysing
-> automata* (Version 4.0.0) [Computer software].
+> automata* (Version 4.0.1) [Computer software].
 > https://github.com/thethinkmachine/AutomataStudio
 
 Cite the version you actually used, so that others can reproduce your results. If you

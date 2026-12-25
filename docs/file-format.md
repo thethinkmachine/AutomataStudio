@@ -406,7 +406,7 @@ You can also give the app these:
   machines. Open them like any file.
 - **A Turing machine in the standard text notation**, `1RB1LC_1RC1RB_…`, as used by
   bbchallenge and the Busy Beaver wiki. Paste it onto the canvas.
-- **A machine code**, the one-line form the app writes with **Copy Machine Code**. Paste it
+- **A machine code**, the one-line form the app writes under **Share → Code and other formats**. Paste it
   onto the canvas.
 - **A statechart**, as SCXML or an XState config. Open it like any file.
 

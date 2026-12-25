@@ -1264,7 +1264,7 @@ Inline, as an argument:
                         symbol written, L or R, and the next state (Z halts,
                         --- is undefined, which also halts)
   fa.01:+AB_BA          a machine code: any machine the app has, as one line
-                        (the app's Copy Machine Code writes these)
+                        (in the app, Share > Code and other formats)
 
 Every command that makes a machine writes an .automaton document to standard
 output unless -o names a file, so they chain:

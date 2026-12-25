@@ -142,7 +142,7 @@ Three more to try, each shown in a clip further down: `automata play add.automat
 | `nba.ba` | RABIT/GOAL Büchi automata |
 | `-` | standard input — so machines can be piped between commands |
 | `1RB1LB_1LA1RZ` | a Turing machine in the standard (bbchallenge) notation |
-| `fa.01:+AB_BA` | a *machine code*: any machine as one line (the app's **Copy Machine Code** writes these) |
+| `fa.01:+AB_BA` | a *machine code*: any machine as one line (in the app, **Share → Code and other formats**) |
 
 The standard Turing-machine notation lists one segment per state, `A`, `B`, `C`, …; within a segment, one triple per symbol read (0 first): the symbol written, `L` or `R`, and the next state. `Z` halts, and `---` is an undefined transition, which halts too.
 
