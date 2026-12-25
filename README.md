@@ -114,7 +114,7 @@ word `u(v)`. A multi-tape Turing machine can have any number of tapes.
   every simulator and exporter sees an ordinary machine.
   See [docs/building-blocks.md](docs/building-blocks.md).
 - **Machine Wizard.** Builds or edits any machine type from a series of questions.
-- **Workspaces and themes.** Edit in multiple tabs, choose from 19 light and dark themes, and use the
+- **Workspaces and themes.** Edit in multiple tabs, choose from 35 light and dark themes, and use the
   mobile layout on small screens.
 
 ![The Machine Wizard building a DFA for an even number of 1s, then running a test word](docs/media/wizard.webp)
@@ -174,7 +174,7 @@ More in [the grammar workbench guide](docs/grammar.md).
 
 ### Import, export and sharing
 - **Import:** JFLAP `.jff` (including 6.1 blocks), XState, SCXML, and machine codes.
-- **Diagrams:** PNG and SVG, with text converted to outlines. A PNG can embed the
+- **Diagrams:** PNG and SVG, with text converted to outlines. Either can embed the
   workspace, so dropping it back on the canvas resumes editing.
 - **Interchange:** Graphviz DOT, TikZ/LaTeX, CSV and Markdown transition tables, and
   workspace JSON.
@@ -264,9 +264,9 @@ methods, and the last, Antihydra, is reported as unknown: whether it halts is an
 problem. `check-proof` then
 re-checks every proof file with code that shares nothing with the provers.</sup>
 
-It also reads and writes HOA, BA and JFLAP. To install it, add the desktop
-app's `resources/cli` directory to your `PATH`, or run `npm install && npm link` from a
-checkout. Read the [CLI guide](docs/cli.md) for task-by-task instructions, or the
+It also reads and writes HOA, BA and JFLAP. To install it, install the
+desktop app, which carries it, and add the app's `resources/cli` directory to your `PATH`
+if the installer has not. Read the [CLI guide](docs/cli.md) for task-by-task instructions, or the
 [command reference](docs/cli-reference.md) for every option.
 
 ## Development
@@ -312,12 +312,13 @@ notification store, the renderer, and how to add a machine type (one row in
 
 ## Known issues
 
-- Regular-expression derivation stops at 120 states. State elimination is cubic, so
-  larger machines show the language class instead of an expression.
+- Regular-expression derivation stops at 120 states, or at an expression of 200,000
+  characters. Past either, the machine's language class is shown instead.
 - An exported SVG inlines the whole application stylesheet, which makes the file larger
   than it needs to be.
-- Pushdown automata accept by final state only. A JFLAP file that accepts by empty
-  stack is imported as final-state acceptance and flagged.
+- Pushdown automata accept by final state, or by empty stack if Settings says so. A
+  JFLAP file that accepts by empty stack is imported as final-state acceptance and
+  flagged.
 
 Bug reports and feature requests go to the
 [issue tracker](https://github.com/thethinkmachine/AutomataStudio/issues). If the

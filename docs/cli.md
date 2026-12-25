@@ -57,7 +57,7 @@ cd examples/cli
 
 On macOS and Linux, `AutomataStudio --cli <command> …` works without the launcher too.
 
-**From a checkout of the repository** (Node 20 or newer):
+**From the source**, for contributors who have it (Node 20 or newer):
 
 ```sh
 npm install

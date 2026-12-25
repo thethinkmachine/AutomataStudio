@@ -228,8 +228,8 @@ a finite automaton's. What changes is acceptance, which looks at the states a ru
 infinitely often:
 
 - **Büchi** (`DBA`, `NBA`) accepts when some state in `accepts` is visited infinitely often.
-- **co-Büchi** (`DcoBA`, `NcoBA`) accepts when, from some point on, the run stays inside
-  `accepts`.
+- **co-Büchi** (`DcoBA`, `NcoBA`) accepts when, from some point on, the run stays outside
+  `accepts`: a state in `accepts` may be visited, but only finitely often.
 - **Parity** (`DPA`, `NPA`) gives every state a whole number `priority` and leaves
   `accepts` empty. A run is accepted when the smallest priority it visits infinitely often
   is even.
