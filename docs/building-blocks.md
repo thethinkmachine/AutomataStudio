@@ -117,7 +117,7 @@ walk up it.
 | **Double-click a box** | go inside it |
 | **Breadcrumb** (top of the canvas) | click any level to jump back to it |
 | **↑ button** / **Escape** | out one level |
-| **Blocks panel** (left sidebar) | every block in the machine, at every depth, with its path — click to open. This is how you reach the multiplier three levels down without drilling through its parents |
+| **Blocks** (in the Machine tab) | every block in the machine, at every depth, with its path — click to open. This is how you reach the multiplier three levels down without drilling through its parents |
 
 Inside a block you see two extra things at the edges: a dashed **entry tab**
 saying where control arrives from, and a dashed **exit tab** per exit saying

@@ -59,7 +59,7 @@ You can use AutomataStudio in three ways.
    them, then double-click a state to mark it accepting.
 3. Type a word into the run box and step through it, or paste a list of words into
    the batch tester.
-4. The inspector on the right derives the language for you: a regular expression, the
+4. The Analyze tab derives the language for you: a regular expression, the
    formal tuple, and an acceptance fingerprint.
 
 You can also skip drawing. The **Machine Wizard** builds a machine from your answers
@@ -348,14 +348,14 @@ please cite it. GitHub's **"Cite this repository"** button (from
   author  = {Chaubey, Shreyan},
   title   = {{AutomataStudio}: An {IDE} for Designing, Simulating and Analysing Automata},
   year    = {2026},
-  version = {3.9.2},
+  version = {3.9.3},
   url     = {https://github.com/thethinkmachine/AutomataStudio},
   note    = {Software}
 }
 ```
 
 > Chaubey, S. (2026). *AutomataStudio: An IDE for designing, simulating and analysing
-> automata* (Version 3.9.2) [Computer software].
+> automata* (Version 3.9.3) [Computer software].
 > https://github.com/thethinkmachine/AutomataStudio
 
 Cite the version you actually used, so that others can reproduce your results. If you
