@@ -133,7 +133,7 @@ you back where you were.
 ## Debugging a CPU
 
 The whole machine is flat underneath, so **everything still runs normally** —
-the simulator, the batch tester, the Language panel, export, codegen. What blocks
+the simulator, the tests, the Language panel, export, codegen. What blocks
 add is knowing *where* you are:
 
 - A run inside a collapsed block **lights the block**, so you can see which part

@@ -376,6 +376,12 @@ is the best place to explain the machine to whoever studies it:
   `label` is an optional caption. A transducer's row can give its expected output as `out`.
 - Write each word the way it would be typed in the app: `a(b)` for an ω-automaton,
   `abba,ε` for a multi-tape machine, `3, 4` for a Minsky machine.
+- **`lenses`** say how the tapes of a Turing machine are shown, and never change a run:
+  `{ "tape": 1, "kind": "number", "name": "ACC" }`. `tape` counts from 0 and `kind` is
+  `number`, `words`, `list` or `text`. What each can also say is in
+  the AutomASM guide; the fields are `split`, `row`, `skip`,
+  `lowFirst`, `signed`, `binary`, `newLine`, `ends`, and `says` for a list's names.
+- **`step`** is the state the Run panel's own step button goes to: `{ "at": "s4", "name": "Next instruction" }`.
 
 ## Before you hand it over
 
@@ -394,6 +400,8 @@ is the best place to explain the machine to whoever studies it:
 
 You can also give the app these:
 
+- **AutomASM** (`.automasm`) every machine, as text; one line per move. See
+  [AutomASM](https://github.com/thethinkmachine/AutomataStudio/blob/main/docs/automasm.md).
 - **JFLAP** (`.jff`) finite automata, pushdown automata, Turing machines, Mealy and Moore
   machines. Open them like any file.
 - **A Turing machine in the standard text notation**, `1RB1LC_1RC1RB_…`, as used by

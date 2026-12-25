@@ -5,16 +5,15 @@ interactive pages. Each one works on the machine on your canvas, shows its worki
 step by step, and can put its result back on the canvas as an ordinary machine you can
 edit, run or export.
 
-Open it with the **Algorithms** tab of the aux window, or <kbd>4</kbd> on the canvas.
+Open it with **Algorithms** in the bar on the left, or <kbd>4</kbd> on the canvas.
 The chip at the top right names the machine it is reading. The search box at the top of
 the list filters it.
 
-![Regex to NFA to DFA to minimal DFA, each result loaded onto the canvas](media/algorithms.webp)
+![An NFA made deterministic a step at a time, then checked for the smallest DFA](media/algorithms.webp)
 
-<sup>`(a|b)*abb` through the whole pipeline. Thompson's construction gives a 14-state
-ε-NFA, the subset construction a 5-state DFA, and table-filling minimisation the 4-state
-DFA from the textbook. Each result is loaded onto the canvas before the next step reads
-it.</sup>
+<sup>*Ends in 01*, an NFA with 3 states, walked through the subset construction: each step
+lights the moves it reads on the left and adds what they make on the right. The DFA
+opens in a tab of its own, and table filling then shows that it is already minimal.</sup>
 
 - [How a page works](#how-a-page-works)
 - [The catalogue](#the-catalogue)

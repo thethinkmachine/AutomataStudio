@@ -57,8 +57,8 @@ You can use AutomataStudio in three ways.
 1. Choose a model from the picker, for example **DFA**.
 2. Use the **State** tool to place states and the **Transition** tool to connect
    them, then double-click a state to mark it accepting.
-3. Type a word into the run box and step through it, or paste a list of words into
-   the batch tester.
+3. Type a word into the run box and step through it, or add it to the machine's
+   tests with the answer you expect.
 4. The Analyze tab derives the language for you: a regular expression, the
    formal tuple, and an acceptance fingerprint.
 
@@ -69,9 +69,9 @@ machines to open and remix.
 
 ![A DFA for binary divisibility by five, open on the canvas](docs/media/hero.png)
 
-<sup>A five-state DFA that accepts binary multiples of 5. The inspector derives a regular
-expression by state elimination, the tuple `M = (Q⁵, Σ², δ¹⁰, q₀, F¹)`, and an
-acceptance fingerprint of the words decided so far.</sup>
+<sup>A five-state DFA that accepts binary multiples of 5. Its tests
+pass, it has no problems, and because it is a finite automaton the status bar says that
+what the app claims about its language can be proved.</sup>
 
 ## Guides
 
@@ -88,6 +88,7 @@ screenshots:
 | [Building blocks](docs/building-blocks.md) | sub-machines, nesting and reuse, worked through on a small CPU |
 | [The command line](docs/cli.md) | `automata` by task, with the full [command reference](docs/cli-reference.md) |
 | [The file format](docs/file-format.md) | writing a machine by hand, by script or with an AI assistant, for every machine type |
+| [AutomASM](docs/automasm.md) | a machine as text, a line per move, for the Source view, Git and the command line |
 | [Privacy](docs/privacy.md) | what the website measures, what it never sends, and how to turn it off |
 
 ## Features
@@ -108,7 +109,15 @@ word `u(v)`. A multi-tape Turing machine can have any number of tapes.
 
 ### Building
 - **Canvas.** Draw states and transitions, bend edges, and arrange the diagram
-  automatically. Notes, regions and separators are part of the saved document.
+  automatically. Notes, regions and separators are part of the saved document. What is
+  selected is edited in the panel beside it.
+- **Diagram, table or source.** The same machine as a drawing, as a transition table, or
+  as text in [AutomASM](docs/automasm.md), one at a time or side by side. An edit in one
+  is an edit in all three.
+- **Problems.** What is wrong with the machine is listed as you build it, with the fix
+  where there is only one.
+- **Search.** <kbd>Ctrl</kbd>+<kbd>K</kbd> finds any command, state, workspace, library
+  machine, algorithm or reference page by name.
 - **Building blocks.** A block is a sub-machine shown as one node, with one entry and
   named exits. Blocks nest and can be reused, and they are inlined when placed, so
   every simulator and exporter sees an ordinary machine.
@@ -134,7 +143,16 @@ on `101+11` the block that is executing lights up, down to the state inside it.<
 ### Running
 - **Step-by-step simulation** with a scrubber, a trace log in plain sentences, and a
   tape view that shows each model's tape boundaries.
-- **Batch testing** runs a word list across every CPU core.
+- **Tests** are saved with the machine and run again after every edit, across every
+  CPU core when the list is long.
+- **Breakpoints** stop a run where it enters a state.
+- **Tape lenses** say what a tape means, as a number, words, a list or text, so a machine
+  with a computer built on it shows its registers, memory and output instead of cells.
+  See [What a tape means](docs/automasm.md#what-a-tape-means).
+- **Just run** goes at millions of steps a second and past the step limit, for runs too
+  long to step through.
+- **Compare** puts two workspaces side by side and finds the shortest word they
+  disagree on, or for finite automata proves that there is none.
 - **Nondeterminism** is shown as a computation tree. Turing machines can be proved to
   halt, or proved never to halt, beyond what a step budget can tell you.
 - **Language panel** shows the derived regular expression, the language class and an
@@ -167,7 +185,7 @@ derivations, ambiguity witnesses, LL(1) tables, and conversion to and from the c
 
 <sup>The grammar is checked as you type it. CYK fills its table one span at a time on
 `aabb` (using the Chomsky normal form it converted to, which is shown below the table).
-*Check ambiguity* then finds two different parse trees for `ababab`, which proves the
+*Look for ambiguity* then finds two different parse trees for `ababab`, which proves the
 grammar is ambiguous.</sup>
 
 More in [the grammar workbench guide](docs/grammar.md).
@@ -217,7 +235,8 @@ More in [the library guide](docs/library.md).
 ## Algorithms and theory
 
 The app has 35 interactive constructions from the standard textbooks (Hopcroft &
-Ullman, Sipser). Each one shows its working, and can put its result on the canvas:
+Ullman, Sipser). Each one shows its working beside your machine, and opens
+its result in a new tab or on the canvas:
 
 - **Conversions:** subset construction, ε-NFA → NFA, regex ↔ NFA, DFA ↔ regular
   grammar, TM → grammar, Moore ↔ Mealy
@@ -228,11 +247,11 @@ Ullman, Sipser). Each one shows its working, and can put its result on the canva
 - **A universal Turing machine** visualiser, and a **lexer generator** that compiles
   token rules into one minimal DFA and emits it as JavaScript, Python or C
 
-![Regex to NFA to DFA to minimal DFA, each result loaded onto the canvas](docs/media/algorithms.webp)
+![An NFA made deterministic a step at a time, then checked for the smallest DFA](docs/media/algorithms.webp)
 
-<sup>`(a|b)*abb` through the whole pipeline: Thompson's construction gives a 14-state
-ε-NFA, the subset construction a 5-state DFA, and minimisation the 4-state DFA from the
-textbook. More in [the Algorithms guide](docs/algorithms.md).</sup>
+<sup>*Ends in 01*, an NFA with 3 states, walked through the subset construction: each step
+lights the moves it reads on the left and adds what they make on the right. The DFA
+opens in a tab of its own, and table filling then shows that it is already minimal. More in [the Algorithms guide](docs/algorithms.md).</sup>
 
 A built-in **reference** has a page for every machine type, covering its formal
 definition and what it can and cannot recognise. It also has sections on decidability
@@ -348,14 +367,14 @@ please cite it. GitHub's **"Cite this repository"** button (from
   author  = {Chaubey, Shreyan},
   title   = {{AutomataStudio}: An {IDE} for Designing, Simulating and Analysing Automata},
   year    = {2026},
-  version = {3.9.3},
+  version = {4.0.0},
   url     = {https://github.com/thethinkmachine/AutomataStudio},
   note    = {Software}
 }
 ```
 
 > Chaubey, S. (2026). *AutomataStudio: An IDE for designing, simulating and analysing
-> automata* (Version 3.9.3) [Computer software].
+> automata* (Version 4.0.0) [Computer software].
 > https://github.com/thethinkmachine/AutomataStudio
 
 Cite the version you actually used, so that others can reproduce your results. If you

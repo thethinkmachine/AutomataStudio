@@ -5,7 +5,8 @@ sentence, answers questions about the machine on the canvas, and explains theory
 never puts an unchecked machine in front of you: every machine it proposes is run on
 the app's real simulator against its own test words first.
 
-It lives in the **StateMate** tab of the right panel. It is off until you turn it on and
+It lives in the **StateMate** tab of the right panel; <kbd>Ctrl</kbd>+<kbd>J</kbd> opens it, with
+whatever is selected on the canvas as its subject. It is off until you turn it on and
 choose a provider.
 
 ![StateMate building a pushdown automaton for balanced brackets from a one-line prompt](media/statemate.webp)
@@ -62,8 +63,12 @@ Type what you want and press <kbd>Enter</kbd>:
 The canvas's machine type is the default, but StateMate switches type when the request
 needs it (a language no DFA can recognise, say) and tells you it did. With the canvas
 attached, it edits the machine you have rather than starting over, and keeps the
-positions and names of every state it did not need to change. Select part of the
-diagram and use `/context` to point it at just that part.
+positions and names of every state it did not need to change.
+
+It is told what you have selected, so "why is this rejected?" means the state you
+clicked, and what the Problems and Tests tabs list. Each is a small label above the
+composer with a ✕ to leave it out. Press the selection, or use `/context`, to make it
+what the question is about.
 
 A request that could mean very different machines gets a question back. A small
 ambiguity gets a machine, with the assumption stated.
@@ -83,8 +88,11 @@ your prompt → the model → parse → compile → lint → verify → apply
 3. **Verify.** The model's own test words, each with the verdict it predicted, are run
    on the real simulator. If any disagree, the model is sent the failing words with a
    trace of where each run went wrong, and asked to repair the machine.
-4. **Apply.** Only now is the canvas written, in one step that one
-   <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes.
+4. **Your tests.** If the machine has tests, they are run on the changed one too. A test
+   that fails is shown, with whether it passes today. It does not stop the change: you may
+   have asked for exactly that.
+5. **Apply.** Only now is the canvas written, in one step that one
+   <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. An edit keeps your tests as they are.
 
 A failed run (a rejected key, an unreadable answer, a machine that fails its checks)
 leaves your canvas exactly as it was. While the model is writing, the draft machine is
@@ -98,7 +106,7 @@ How much StateMate may change without asking is your choice, never the model's.
 | Mode | Does |
 | --- | --- |
 | **Chat** | Read-only. StateMate answers and explains, and the canvas is never touched. |
-| **Build** (default) | Builds and checks a machine, then shows you the diff (states, transitions and alphabet changes, line by line) with **Apply**, **Discard** and **Ask again**. |
+| **Build** (default) | Builds and checks a machine, then ends in a short list of changes and what they do to your tests, with **Apply**, **Preview** and **Discard**. Preview draws the change dashed over the diagram without saving it. |
 | **Auto** | Draws straight onto the canvas once the machine passes its checks. An edit that would remove more than half your states is held as a proposal instead. |
 
 ## Standard and Agentic

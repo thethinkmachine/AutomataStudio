@@ -52,11 +52,12 @@ carries:
 | `open_failed` | a machine could not be opened | how, and whether it was unreadable or invalid |
 | `wizard_finished` | the wizard builds a machine | create or edit |
 | `view_opened` | you open the Library, Babel, Algorithms, Grammar or Reference | which view |
+| `search_used` | you choose something in the search | what kind of thing (a command, a state, a library machine), never what you typed or its name |
 | `section_opened` | you open a panel section | which section |
 | `algorithm_opened`, `grammar_tool_opened` | you open an algorithm or a grammar tool | which one |
 | `run` | a run finishes | accepted, rejected or unknown, and whether a step limit stopped it |
 | `run_refused` | a run could not start | no start state, unreadable input, or a rule of the machine |
-| `batch_test_run` | a batch test runs | how many words |
+| `batch_test_run` | you run the tests yourself | how many words |
 | `share` | you copy a share link, machine code or machine link | which |
 | `export` | you export | the format, and download or copy |
 | `file_saved` | you save | none |

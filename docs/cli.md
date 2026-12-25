@@ -135,6 +135,7 @@ Three more to try, each shown in a clip further down: `automata play add.automat
 | You give | What it is |
 | --- | --- |
 | `machine.automaton`, `machine.json` | the app's own document — what Save writes |
+| `machine.automasm` | the machine as text, a line per move: [AutomASM](automasm.md) |
 | `machine.jff` | JFLAP (finite automata, PDAs, Turing machines, Mealy, Moore) |
 | `chart.scxml`, `machine.js` | a statechart (SCXML, or an XState config), flattened into a machine |
 | `nba.hoa` | Hanoi Omega-Automata, as Spot, Owl and other LTL tools write |
@@ -351,6 +352,7 @@ automata codegen dfa.automaton --lang c --style switch -o dfa.c
 | Format | Reads | Writes | Notes |
 | --- | :-: | :-: | --- |
 | `automaton` / `json` | ✔ | ✔ | everything: layout, card, blocks, exercises |
+| `automasm` | ✔ | ✔ | the machine, its tests and its description; no positions, so it opens laid out |
 | `jff` (JFLAP) | ✔ | ✔ | acceptance by empty stack is chosen in JFLAP, not the file — the writer warns |
 | `hoa` | ✔ | ✔ | ω-automata; transition-based and generalized Büchi acceptance are moved onto states |
 | `ba` | ✔ | ✔ | Büchi automata; RABIT and GOAL read a finite automaton written as BA as Büchi too — the writer warns |

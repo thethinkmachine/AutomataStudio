@@ -58,10 +58,13 @@ See also: [`test`](#test), [`trace`](#trace), [`play`](#play), [help words](#top
 
 ### test
 
-Batch-test words from a file; "w => accept" lines are expectations. --watch reruns on save.
+Test a machine on its own tests, or on words from a file. --watch reruns on save.
 
 ```text
-automata test <machine> <words-file | ->
+automata test <machine> [words-file | -]
+
+With no words file, it runs the tests the machine carries: the ones listed in
+the app's Tests tab, or the "test" lines of an .automasm file.
 
 One word per line; "w => accept" or "w => reject" (also acc/rej, a/r, ✓/✗) makes
 the line an expectation. A Minsky machine's line may expect its output
@@ -79,6 +82,8 @@ could not be read.
 **Examples**
 
 ```sh
+# the tests the machine carries: its test lines, or its Tests tab
+automata test machine.automasm
 # lines like "0110 => accept" are expectations
 automata test machine.automaton words.txt
 # rerun on every save of either file
@@ -203,7 +208,8 @@ always a mistake) and infos (worth knowing, often deliberate):
   no-start, dangling-edge, branches, guard          errors
   unreachable, dead, no-accepting, not-in-sigma,
   duplicate-edge, duplicate-name, no-priority       warnings
-  unused-symbol, sinks, could-be-dfa, no-blank-move info
+  unused-symbol, missing-move, sinks,
+  could-be-dfa, no-blank-move                       info
 
   --strict          infos count too
   --json
@@ -460,7 +466,7 @@ Thompson's construction, with the app's regex syntax: | concatenation * + ?
 {n,m} [a-z] [^…] . and ε. --sigma sets what . and [^…] range over.
 
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -502,7 +508,7 @@ automata determinize <machine>
 
 The reachable subset construction. --complete keeps the empty-set sink.
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -523,7 +529,7 @@ automata minimize <machine>
 
 The minimal DFA, states in breadth-first order. --complete keeps the sink.
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -544,7 +550,7 @@ automata complement <machine>
 
 A complete DFA for Σ* minus the language.
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -561,7 +567,7 @@ Reverse the language.
 ```text
 automata reverse <machine>
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -578,7 +584,7 @@ Kleene star.
 ```text
 automata star <machine>
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -595,7 +601,7 @@ Union of two finite automata.
 ```text
 automata union <machine-a> <machine-b>
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -612,7 +618,7 @@ Concatenation of two finite automata.
 ```text
 automata concat <machine-a> <machine-b>
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -629,7 +635,7 @@ Product DFA for the intersection.
 ```text
 automata intersect <machine-a> <machine-b>
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -646,7 +652,7 @@ Product DFA for A \ B.
 ```text
 automata difference <machine-a> <machine-b>
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -663,7 +669,7 @@ Remove ε-moves.
 ```text
 automata eps-elim <machine>
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 ```
 
 **Examples**
@@ -693,7 +699,7 @@ a verdict, not a machine.
   --sigma abc         the alphabet for ~ and for . in a regex
 
   -o, --output FILE   write here (the extension picks the format); default stdout
-  -t, --to FORMAT     automaton (default), jff, hoa, ba, code, dot, …
+  -t, --to FORMAT     automaton (default), automasm, jff, hoa, ba, …
 
 Exit (comparisons): 0 true, 1 false.
 ```
@@ -715,7 +721,7 @@ See also: [help machines](#topic-machines).
 
 ### convert
 
-Convert between .automaton, .jff, HOA, BA, machine codes, ….
+Convert between .automaton, .automasm, .jff, HOA, BA, machine codes, ….
 
 ```text
 automata convert <machine> [-o out.ext] [--to format]
@@ -723,7 +729,7 @@ automata convert <machine> [-o out.ext] [--to format]
 Reads any machine the CLI reads and writes it in the format --to names, or the
 one -o's extension implies, or as an .automaton document on standard output.
 
-  Formats: automaton, jff, hoa, ba, code (machine code), standard (TM
+  Formats: automaton, automasm, jff, hoa, ba, code (machine code), standard (TM
   notation), svg, and every export format (automata export --list).
 
   --determinize, --minimize, --eps-elim   transform on the way (finite automata)
@@ -735,6 +741,8 @@ one -o's extension implies, or as an .automaton document on standard output.
 ```sh
 # JFLAP → the app's format
 automata convert machine.jff -o machine.automaton
+# the machine as text, to keep in Git
+automata convert machine.automaton -o machine.automasm
 # an ω-automaton for Spot/Owl
 automata convert nba.automaton --to hoa
 # and back
@@ -1240,6 +1248,7 @@ Every command that takes a machine takes it the same way.
 
 A file:
   .automaton .json      the app's own document (what Save writes)
+  .automasm             the machine as text, a line per move (AutomASM)
   .jff                  JFLAP: finite automata, PDAs, Turing machines, Mealy, Moore
   .scxml  .js .ts       a statechart (SCXML, or an XState config), flattened
   .hoa                  Hanoi Omega-Automata, from Spot, Owl, ltl2tgba, …
@@ -1317,6 +1326,8 @@ _every format the CLI reads and writes, and what each loses_ — `automata help 
 ```text
                     read   write   notes
   automaton/json     ✔      ✔      everything: layout, card, blocks, exercise
+  automasm           ✔      ✔      the machine, its tests and description as text
+                                   for Git; no positions, so a file opens laid out
   jff (JFLAP)        ✔      ✔      FA, PDA, TM, Mealy, Moore; empty-stack
                                    acceptance is chosen in JFLAP, not the file
   hoa                ✔      ✔      ω-automata; transition-based and generalized
@@ -1333,7 +1344,7 @@ _every format the CLI reads and writes, and what each loses_ — `automata help 
   code-*, test-*            ✔      JS, Python, Java, C, XState, SCXML; Jest, pytest
 
 --to FORMAT picks one; otherwise the output file's extension does:
-.automaton .json .jff .hoa .ba .txt .svg .dot .gv .tex .csv .md .js .py
+.automaton .automasm .json .jff .hoa .ba .txt .svg .dot .gv .tex .csv .md .js .py
 .java .c .scxml .test.js
 ```
 

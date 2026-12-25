@@ -4,12 +4,12 @@ The Grammar view is where you write a grammar once and then take it apart with 2
 tools: inspect it, normalise it, parse words with it, decide things about its
 language, and convert it to and from machines on the canvas.
 
-Open it with the **Grammar** tab of the aux window, or <kbd>5</kbd> on the canvas.
+Open it with **Grammar** in the bar on the left, or <kbd>5</kbd> on the canvas.
 
 ![Typing a grammar, filling a CYK table step by step, and finding an ambiguity witness](media/grammar.webp)
 
 <sup>The grammar is checked as you type it. CYK fills its table one span at a time on
-`aabb`, then *Check ambiguity* finds two different parse trees for `ababab`, which proves
+`aabb`, then *Look for ambiguity* finds two different parse trees for `ababab`, which proves
 the grammar ambiguous.</sup>
 
 - [Writing a grammar](#writing-a-grammar)
@@ -22,7 +22,9 @@ the grammar ambiguous.</sup>
 
 ## Writing a grammar
 
-The grammar sits in a card at the top of the view, and every tool reads it. Write one
+The grammar is on the left, what a tool makes of it is beside it, and the tools are
+listed on the right under what the grammar is: its class, its size and whether its tests
+pass. Every tool reads the same grammar. Write one
 rule per line, with alternatives separated by `|`:
 
 ```text
@@ -46,6 +48,25 @@ F -> ( E ) | id
 - The footer counts V, Σ and R. **Library** loads one of the example grammars, and
   **Format** rewrites the source in a canonical layout.
 
+### Testing it
+
+Words the grammar should and should not derive go in the same text, on lines of their own:
+
+```text
+S -> a S b | eps
+
+test accept ab aabb eps
+test reject aab ba
+```
+
+They are checked as you type. A word that gets the other answer is underlined, and the
+view says how many pass. Tests need a context-free grammar, because CYK is what decides
+them. **Apply** changes the rules and leaves the tests alone, so they tell you at once
+whether a rewrite of your own still means the same.
+
+**Make a pushdown automaton**, over the list of tools, opens the top-down machine in a new
+tab.
+
 The grammar is saved with the workspace and is on the undo stack. A run of keystrokes
 is one undo step.
 
@@ -57,7 +78,7 @@ is one undo step.
 | --- | --- |
 | **Inspect** | Overview · Chomsky class · Symbols · FIRST & FOLLOW |
 | **Normalize** | Remove ε-rules · Remove unit rules · Remove useless symbols · Chomsky normal form · Greibach normal form · Remove left recursion · Left factoring |
-| **Parse** | Parse a word · CYK table · Check ambiguity · LL(1) analysis · Test many words · Generate words |
+| **Parse** | Parse a word · CYK table · Look for ambiguity · LL(1) analysis · Test many words · Generate words |
 | **Decide** | Is L(G) empty? · Is L(G) finite? |
 | **Convert** | Grammar → NPDA (top-down) · Grammar → NPDA (bottom-up) · Canvas PDA → grammar · Grammar → automaton · Canvas automaton → grammar |
 | **Library** | Example grammars |
@@ -90,7 +111,7 @@ There are two engines, and each has its own job.
   a search over the rules **you wrote**, so they are about your grammar and not its CNF.
   The search only runs on a word CYK has already accepted.
 
-**Check ambiguity** looks for two structurally different parse trees of a word. Finding
+**Look for ambiguity** looks for two structurally different parse trees of a word. Finding
 two proves the grammar ambiguous. Finding one is evidence, not proof: another word may
 still be ambiguous, and whether a grammar is ambiguous at all is undecidable. The tool
 says which of the two you are looking at.
@@ -123,9 +144,10 @@ word up to a length, across several grammars.
 | Grammar → automaton | a right- or left-linear grammar to a finite automaton |
 | Canvas automaton → grammar | a finite automaton to a right-linear grammar |
 
-A conversion to a machine shows the construction and offers **Load onto the canvas**.
+A conversion to a machine shows the construction and offers **Open it in a new tab**,
+so the workspace the grammar is in keeps its own machine.
 A conversion from the canvas shows the grammar and offers **Apply to the editor**, which
-puts it in the grammar card for every other tool to work on, or **Copy**.
+puts it in the editor for every other tool to work on, or **Copy**.
 
 For the finite-automaton constructions themselves (subset construction, minimisation,
 regular expressions), see [Algorithms](algorithms.md).

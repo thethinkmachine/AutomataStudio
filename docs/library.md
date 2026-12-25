@@ -4,7 +4,7 @@ The library is a public, searchable catalogue of machines you can run without op
 them, learn from, open on your canvas, remix, and add to. Every badge on a listing
 comes from running the machine, not from what its author claimed.
 
-Open it with the **Library** tab of the aux window, from the header, or with
+Open it with **Library** in the bar on the left, or with
 <kbd>2</kbd> on the canvas. It is also published as a website at
 [thethinkmachine.github.io/automata-library](https://thethinkmachine.github.io/automata-library/).
 
@@ -12,7 +12,7 @@ Open it with the **Library** tab of the aux window, from the header, or with
 
 <sup>Search for *divisibility*, open *Binary divisibility by 3*, run `1100` on it without
 leaving the page (the path lights up, then *Accepted*), and *Open in a new tab* puts it
-on the canvas with its test words as chips.</sup>
+on the canvas with its tests.</sup>
 
 - [What is in it](#what-is-in-it)
 - [Finding a machine](#finding-a-machine)
@@ -37,12 +37,14 @@ Fame*, and *Three ways to never halt*.
 Some entries and collections carry an **essay**: a write-up beside the machine, with
 figures drawn from the machine itself.
 
-![The library's Discover page](media/library-discover.webp)
+![The Library, with one machine picked](media/library-discover.webp)
 
 ## Finding a machine
 
-**Browse & search** lists everything, with filters down the side by family, by what
-the library verified, by machine type and by tag. The search box takes plain words and
+The Library opens on every machine. The row along the top picks a kind, and the side
+narrows the list by what was checked, by machine type and by tag. Press a machine and
+the side is about it instead: what was checked, **Open in a new tab**, and **Compare**,
+which opens it beside your machine and finds the shortest word they disagree on. The search box takes plain words and
 `key:value` filters, which combine:
 
 | Filter | Finds |
@@ -85,7 +87,7 @@ from a word list.
 machine in standard notation like `1RB1LB_1LA1RZ`) finds that exact machine, whatever
 its states are named.
 
-**Match my canvas** searches with the machine you have open. It finds the same machine
+**Match my machine** searches with the machine you have open. It finds the same machine
 (any type), and for a finite automaton any entry that recognises the same language,
 however it is drawn. The result says which of the two it found.
 

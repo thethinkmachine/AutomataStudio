@@ -1,7 +1,9 @@
 # Contributing to AutomataStudio
 
-Contributions are welcome. Please read this page before opening a pull request —
-it covers one legal formality that is easier to get right the first time than to
+Contributions are welcome. The source code is private, so a code contribution
+starts with an [issue](https://github.com/thethinkmachine/AutomataStudio/issues)
+describing the change; access is arranged from there. Please read this page
+before writing any code — it covers one legal formality that is easier to get right the first time than to
 untangle later.
 
 ## Why there is a formality at all
@@ -105,15 +107,14 @@ By signing off on a contribution to this project, you additionally agree that:
 
 5. Your contribution is provided as is, without warranty of any kind.
 
-If you cannot agree to this, please open an issue describing the change instead
-of a pull request. A described bug or a design suggestion carries no licensing
+If you cannot agree to this, please leave it at the issue describing the change. A described bug or a design suggestion carries no licensing
 question at all, and is genuinely useful.
 
 ## Attribution
 
 Contributors are credited in the commit history, which is permanent. If a
 contribution is substantial and you would like to be named in the About dialog,
-say so in the pull request.
+say so when you send it.
 
 ## Practical notes
 

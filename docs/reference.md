@@ -4,7 +4,7 @@ The Reference view is a built-in textbook: one page for every machine the app ca
 build, plus sections on decidability and language classes. It is part of the app, so
 it works offline, and it always matches what the editor does.
 
-Open it with the **Reference** tab of the aux window, or <kbd>6</kbd> on the canvas.
+Open it with **Reference** in the bar on the left, or <kbd>6</kbd> on the canvas.
 It opens on the page for the machine type on your canvas.
 
 ![Reading the DFA and NBA pages, the decidability map and Rice's theorem](media/reference.webp)
@@ -17,7 +17,7 @@ It opens on the page for the machine type on your canvas.
 
 ## Machine pages
 
-The rail lists the machines in the same groups as the model picker: finite automata,
+The list on the left has the machines in the same groups as the model picker: finite automata,
 ω-automata, memory automata, Turing machines and transducers. Each page covers, in
 order:
 
@@ -32,6 +32,11 @@ order:
    the DFA page, why nondeterminism adds power to a pushdown automaton, or why two
    registers are enough for a Minsky machine to simulate a Turing machine.
 7. **In this editor**: how the app draws and runs it.
+
+On the right, **In your machine** lists the same parts with their values in the machine on
+your canvas: its states, its alphabet, how many moves it has, its start and accepting
+states. When the machine is short of its definition, as a DFA with a missing move is, it
+says so and takes you to the state. On a phone this is at the end of the page.
 
 The formal definition on each page is the same tuple the inspector prints for the
 machine on your canvas, and a test checks that the two agree. A machine type added to
