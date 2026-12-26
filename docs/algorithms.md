@@ -6,14 +6,16 @@ step by step, and can put its result back on the canvas as an ordinary machine y
 edit, run or export.
 
 Open it with **Algorithms** in the bar on the left, or <kbd>4</kbd> on the canvas.
-The chip at the top right names the machine it is reading. The search box at the top of
-the list filters it.
+Your machine is drawn at the top, and the list on the right starts with what works on it as
+it is. The search box filters the list, by plain name or by the textbook's.
 
-![An NFA made deterministic a step at a time, then checked for the smallest DFA](media/algorithms.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/algorithms-dark.webp">
+  <img src="media/algorithms-light.webp" alt="The subset construction part-way through: an NFA with five states on the left, the DFA being built on the right">
+</picture>
 
-<sup>*Ends in 01*, an NFA with 3 states, walked through the subset construction: each step
-lights the moves it reads on the left and adds what they make on the right. The DFA
-opens in a tab of its own, and table filling then shows that it is already minimal.</sup>
+<sup>*Make it deterministic* on an NFA for "1 in the fourth place from the end", at step 19
+of 34. The move it reads is lit on the left and what it makes on the right.</sup>
 
 - [How a page works](#how-a-page-works)
 - [The catalogue](#the-catalogue)
@@ -25,125 +27,108 @@ opens in a tab of its own, and table filling then shows that it is already minim
 
 ## How a page works
 
-Most pages compute from the machine on the canvas as soon as you open them. Some take an
+Most tools compute from the machine on the canvas as soon as you pick them. Some take an
 input first: a regular expression, a word to trace, or a second machine.
 
-- **Load Result into Canvas** replaces the canvas with the constructed machine. One
+- **Step by step.** A construction is told a step at a time with **Back** and **Next**. The
+  part of your machine a step reads is lit, and what it adds is lit in the machine being
+  built beside it. **All steps**, underneath, lists them, and pressing one goes to it.
+- **Open in a new tab** puts what was built in a workspace of its own, so yours stays open.
+- **Put it on this canvas** replaces the machine on the canvas instead. One
   <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings back what was there.
-- **Construction steps** list what the algorithm did, in order, with the reason for each
-  step. The subset construction, for example, records each `δ(S, a)` it computed, and
-  which ones found a new DFA state.
-- **Visual** pages (*DFA Minimize (Visual)*, *Regex → NFA (Visual)*) step through the
-  construction with **Back** and **Next**.
 
-A page that does not apply to the machine on the canvas says so and why, for example
-"Your automaton is already a DFA" on the subset construction.
+The list has four parts: **for your machine**, **after one step first**, those that start
+from text, and those for other types of machine. A tool in the second part reads a DFA and
+you have an NFA. Pick it and the app makes the DFA in a tab of its own first, then runs it.
 
-![An NFA's computation tree for the word cab](media/algorithms-tree.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/algorithms-tree-dark.webp">
+  <img src="media/algorithms-tree-light.webp" alt="An NFA and the tree of every path it takes on a word">
+</picture>
 
 ## The catalogue
 
+Each tool is listed under what it does, with the textbook's name beneath.
+
 **Finite automata**
 
-| Page | What it does |
-| --- | --- |
-| δ Transition Table | δ as a table: one row per state, one column per symbol |
-| NFA → DFA (Subset) | the subset (powerset) construction, from ε-closure(q₀) |
-| DFA Minimize | table-filling (Myhill–Nerode): distinguishable pairs, equivalence classes, the minimal DFA |
-| DFA Minimize (Visual) | the same, stepped one marking round at a time |
-| DFA Equivalence | whether two DFAs accept the same language |
-| NFA Computation Tree | every branch an NFA takes on a word, level by level |
-| ε-Closure Table | the ε-closure of every state of an ε-NFA |
-| Dead State Analysis | which states are reachable, which can still reach acceptance, and which are dead |
+| Tool | Textbook name | What it does |
+| --- | --- | --- |
+| Make it deterministic | Subset construction | an NFA or ε-NFA to a DFA, from ε-closure(q₀) |
+| Make it as small as possible | Minimisation, by table filling | distinguishable pairs, equivalence classes, the minimal DFA |
+| Watch it shrink, pair by pair | Myhill–Nerode table | the same, a marking round at a time |
+| Remove the ε-moves | ε-elimination | adds the moves the ε-moves stood for |
+| Turn it into a regular expression | State elimination | on a generalised NFA |
+| Turn it into a grammar | Right-linear rules | states become variables, moves become rules |
+| Which states do nothing? | Dead and unreachable states | which can be reached, which can still accept, and which are neither |
+| Every path on a word | Computation tree | every branch on a word, level by level |
+| Where ε-moves lead | ε-closure table | the ε-closure of every state |
+| Its moves as a table | δ, the transition function | a row a state, a column a symbol |
 
-**Pushdown automata and nondeterministic TMs**
+**New machines from old**
 
-| Page | What it does |
-| --- | --- |
-| NPDA Simulation | breadth-first search over an NPDA's branches, each with its stack |
-| NDTM Simulation | breadth-first search over a nondeterministic TM's branches |
+| Tool | Textbook name | What it does |
+| --- | --- | --- |
+| Accept everything else | Complement | completes the DFA with a trap state, then swaps accepting and not |
+| Reverse it | Reversal | Lᴿ |
+| Repeat it | Kleene star | L\* |
+| Either machine | Union with M₂ | L(M₁) ∪ L(M₂) |
+| Both machines at once | Intersection with M₂ | L(M₁) ∩ L(M₂), by the product construction |
+| One after the other | Concatenation with M₂ | L(M₁) · L(M₂) |
 
-**Regular grammars**
+**Questions with an answer**
 
-| Page | What it does |
-| --- | --- |
-| DFA/NFA → Regular Grammar | a right-linear grammar: states become variables, transitions become rules |
-| Regular Grammar → NFA | right- or left-linear grammar to an automaton |
+| Tool | Textbook name | What it does |
+| --- | --- | --- |
+| Is anything accepted? | Emptiness | whether an accepting state can be reached |
+| Is the list of words finite? | Finiteness | whether there is a cycle among useful states |
+| Is every word accepted? | Universality | whether the complement is empty |
+| Same language as M₂? | Equivalence, by the symmetric difference | decides it |
+| Same answer on a word? | Equivalence, by testing | runs one word, or checks the product with M₂ |
 
-**Turing machines**
+**Pushdown automata, Turing machines and transducers**
 
-| Page | What it does |
-| --- | --- |
-| UTM Simulator | a universal Turing machine: describe a TM in JSON and run it on a word |
-| TM → Grammar | an unrestricted (type 0) grammar that generates the TM's language |
-| MTM Transition Table | a multi-tape TM's δ: Q × Γᵏ → Q × Γᵏ × {L,R}ᵏ, one row per transition |
+| Tool | Reads | What it does |
+| --- | --- | --- |
+| Every path on a word | NPDA, NDTM | breadth-first search over its branches, each with its stack or tape |
+| Turn it into a grammar | one-tape Turing machines | an unrestricted (type 0) grammar for the same language |
+| Its moves as a table | MTM | δ over several tapes, a row a move |
+| Its moves and outputs as a table | Moore, Mealy | δ and λ |
+| Move outputs onto the arrows | Moore | Moore to Mealy |
+| Move outputs into the states | Mealy | Mealy to Moore: each state split once per output that enters it |
 
-**Transducers**
+**From text**
 
-| Page | What it does |
-| --- | --- |
-| Moore Table, Mealy Table | the transition table with outputs, λ: Q → Δ or λ: Q × Σ → Δ |
-| Moore → Mealy | moves each output from a state onto the transitions entering it |
-| Mealy → Moore | splits each state once per output that enters it |
-
-**Regular expressions**
-
-| Page | What it does |
-| --- | --- |
-| Regex → NFA (Thompson) | Thompson's construction: one NFA fragment per operator, joined by ε-moves |
-| Regex → NFA (Visual) | the same, assembled one fragment per step |
-| NFA → Regex (GNFA) | state elimination on a generalised NFA |
+| Tool | Textbook name | What it does |
+| --- | --- | --- |
+| A machine from a regular expression | Thompson's construction | a fragment for each operator, joined by ε-moves |
+| Watch it built, piece by piece | Thompson's construction, in steps | the same, a fragment at a time |
+| A machine from a regular grammar | Linear rules to an NFA | right- or left-linear |
+| A tokenizer from patterns | Lexer generator | token rules to one minimal DFA and a working tokenizer |
+| Two machines run as one | The product construction, explained | pairs of states, for ∩ and ∪ |
+| A machine that runs machines | Universal Turing machine | describe a machine in JSON and run it on a word |
 
 The regex syntax is `|` (union), concatenation, `*`, `+`, `?`, `()`, `[abc]`, `[a-z]`,
 `{n,m}` and `ε`.
 
-**Transformations**
-
-| Page | What it does |
-| --- | --- |
-| ε-NFA → NFA | removes ε-moves by adding the transitions they stood for |
-| DFA Complement | completes the DFA with a trap state, then swaps accepting and non-accepting |
-| Product Construction | pairs of states simulating two DFAs at once, for ∩ and ∪ |
-
-**Decision properties**
-
-| Page | What it does |
-| --- | --- |
-| Is Empty? | whether any accepting state is reachable |
-| Is Finite? | whether there is a cycle among useful states |
-| Is Universal? (DFA) | whether L(M) = Σ\*, by checking the complement is empty |
-| Full Equivalence | L(M₁) = L(M₂), by checking the symmetric difference is empty |
-
-**Closure operations**
-
-| Page | What it does |
-| --- | --- |
-| Kleene Star (NFA) | L\* |
-| Reversal (NFA) | Lᴿ |
-| Union with M₂ | L(M₁) ∪ L(M₂) |
-| Intersection with M₂ | L(M₁) ∩ L(M₂), by the product construction |
-| Concat with M₂ | L(M₁) · L(M₂) |
-
-**Engineering**
-
-| Page | What it does |
-| --- | --- |
-| Lexer Generator | token rules → one minimal DFA → a working tokenizer, with generated code |
-
 ## Two-machine operations
 
-Equivalence, union, intersection and concatenation need a second machine, M₂. To set
+The tools that name M₂ need a second machine. To set
 one:
 
 1. Draw (or open) the machine you want as M₂.
-2. On the page, press **Save Current as M₂**.
+2. On the tool's page, press **Save Current as M₂**.
 3. Open or draw M₁ on the canvas, and run the page.
 
 **Restore M₂ to Canvas** brings the saved M₂ back.
 
+To compare two machines you have open, the **Compare** tab under the canvas is quicker. It
+needs no M₂. For finite automata it finds the shortest word they disagree on, or proves there is
+none. For every other type it checks short words, so finding no difference is not a proof.
+
 ## The lexer generator
 
-The **Lexer Generator** takes the constructions above to their practical end. Each rule
+**A tokenizer from patterns** takes the constructions above to their practical end. Each rule
 is a token name and a pattern:
 
 ```text
@@ -170,7 +155,10 @@ listed first wins. A rule prefixed with `skip` is matched and dropped.
 - **Load DFA onto canvas** opens the DFA in a new tab, so the machine you were working
   on is left alone.
 
-![The lexer generator](media/algorithms-lexer.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/algorithms-lexer-dark.webp">
+  <img src="media/algorithms-lexer-light.webp" alt="The lexer generator: rules at the top, a line of code split into tokens, and the DFA they compile to">
+</picture>
 
 ## Grammars
 

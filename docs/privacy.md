@@ -40,7 +40,7 @@ carries:
 
 | Detail | Example |
 | --- | --- |
-| App version | `3.6.2` |
+| App version | `4.0.1` |
 | Layout | `desktop` or `phone` |
 | Machine type and family | `NPDA`, `pushdown` |
 | Machine size, as a range | `6-20` states |

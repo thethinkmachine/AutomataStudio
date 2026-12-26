@@ -14,6 +14,8 @@ export default {
     height: 760,
     async ready(page) {
       await page.waitForSelector('[data-id="s2"]', { timeout: 30000 });
+      // No seasonal logo in a clip that is watched all year.
+      await page.evaluate(() => { delete document.documentElement.dataset.season; });
       await page.waitForTimeout(1500);
     }
   },

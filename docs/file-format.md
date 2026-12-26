@@ -371,9 +371,10 @@ is the best place to explain the machine to whoever studies it:
 ```
 
 - **`title`** and **`blurb`** are plain text.
-- **`inputs`** are test words shown as chips on the card, which the reader can run with one
-  click. `w` is the word (`""` is the empty word), `expect` is `"accept"` or `"reject"`, and
-  `label` is an optional caption. A transducer's row can give its expected output as `out`.
+- **`inputs`** are the machine's tests: the app lists them under **Tests** and runs them
+  again after every edit. `w` is the word (`""` is the empty word), `expect` is `"accept"` or `"reject"`, and
+  `label` is an optional caption. A transducer's row can give its expected output as `out`, and a
+  Turing machine's what should be left on the tape as `tape`.
 - Write each word the way it would be typed in the app: `a(b)` for an ω-automaton,
   `abba,ε` for a multi-tape machine, `3, 4` for a Minsky machine.
 - **`lenses`** say how the tapes of a Turing machine are shown, and never change a run:

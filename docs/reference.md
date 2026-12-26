@@ -7,7 +7,10 @@ it works offline, and it always matches what the editor does.
 Open it with **Reference** in the bar on the left, or <kbd>6</kbd> on the canvas.
 It opens on the page for the machine type on your canvas.
 
-![Reading the DFA and NBA pages, the decidability map and Rice's theorem](media/reference.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/reference-dark.webp">
+  <img src="media/reference-light.webp" alt="The NPDA page, with the parts of the open machine beside it">
+</picture>
 
 - [Machine pages](#machine-pages)
 - [Decidability](#decidability)
@@ -38,11 +41,9 @@ your canvas: its states, its alphabet, how many moves it has, its start and acce
 states. When the machine is short of its definition, as a DFA with a missing move is, it
 says so and takes you to the state. On a phone this is at the end of the page.
 
-The formal definition on each page is the same tuple the inspector prints for the
+The formal definition on each page is the same tuple the Analyze tab prints for the
 machine on your canvas, and a test checks that the two agree. A machine type added to
 the app cannot go undocumented either: a test fails until it has a page.
-
-![The NPDA page](media/reference-machine.webp)
 
 ## Decidability
 
@@ -62,7 +63,10 @@ undecidable, for regular, ω-regular, deterministic context-free, context-free,
 tree-adjoining, context-sensitive and recursively enumerable languages. A second table
 does the same for questions about Turing machines.
 
-![The decidability map](media/reference-decidability.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/reference-decidability-dark.webp">
+  <img src="media/reference-decidability-light.webp" alt="The decidability map: every language class against every standard question">
+</picture>
 
 ## Language classes
 

@@ -9,11 +9,15 @@ It lives in the **StateMate** tab of the right panel; <kbd>Ctrl</kbd>+<kbd>J</kb
 whatever is selected on the canvas as its subject. It is off until you turn it on and
 choose a provider.
 
-![StateMate building a pushdown automaton for balanced brackets from a one-line prompt](media/statemate.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/statemate-dark.webp">
+  <img src="media/statemate-light.webp" alt="StateMate proposing a change to a DFA, drawn dashed over the diagram, with the list of what changes">
+</picture>
 
-<sup>One prompt, *a pushdown automaton that accepts balanced strings of ( ) and [ ]*. The
-proposal arrives as a diff with its test words already run (5/5 checks). **Apply** draws
-it, and `([])` is accepted.</sup>
+<sup>Asked to *make it reject the empty word*, StateMate proposes a new start state, drawn
+dashed until you press **Apply**, with a list of what changes and the word that all five of the
+machine's own tests still pass. The model's answer in this picture was supplied by hand;
+everything after it is the app.</sup>
 
 - [Setting it up](#setting-it-up)
 - [Asking for a machine](#asking-for-a-machine)
@@ -48,7 +52,10 @@ In the browser, requests go straight from the page to the provider, which some
 providers' CORS policies limit. The settings tab says when that applies. The desktop
 app sends requests from its own process and is not affected.
 
-![StateMate's settings](media/statemate-settings.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/statemate-settings-dark.webp">
+  <img src="media/statemate-settings-light.webp" alt="StateMate's settings: provider, model and key">
+</picture>
 
 ## Asking for a machine
 
@@ -143,7 +150,10 @@ completes it, and lists what it can take.
 When a request names a construction the app can do exactly, such as *minimise this
 DFA*, a note above the composer offers the exact algorithm instead.
 
-![The command menu](media/statemate-commands.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/statemate-commands-dark.webp">
+  <img src="media/statemate-commands-light.webp" alt="The command menu, open over the composer">
+</picture>
 
 ## Privacy
 

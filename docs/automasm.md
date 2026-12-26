@@ -142,6 +142,11 @@ A move to the block goes to its `start` state. When that state is inside a block
 
 ## In the app
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/cpu-source-dark.webp">
+  <img src="media/cpu-source-light.webp" alt="A CPU as text: blocks inside blocks, some folded, one open, with a minimap of the whole file">
+</picture>
+
 The text and the diagram are one machine. A line that reads is applied as soon as you stop typing, as one undo step. A line that does not is marked with what is wrong and often a fix to press, and the diagram stays as it last read. What the checks find is on the lines too.
 
 The text can stand beside the diagram, on either side of it. A− and A+ over it change its size, and Settings → Editor has the rest: line numbers, wrapping, suggestions, and whether it follows a run.

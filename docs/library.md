@@ -8,14 +8,17 @@ Open it with **Library** in the bar on the left, or with
 <kbd>2</kbd> on the canvas. It is also published as a website at
 [thethinkmachine.github.io/automata-library](https://thethinkmachine.github.io/automata-library/).
 
-![Searching the library, opening an entry, trying a word on it and opening it on the canvas](media/library.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/library-dark.webp">
+  <img src="media/library-light.webp" alt="The Library: machines drawn small, one picked and described on the right">
+</picture>
 
-<sup>Search for *divisibility*, open *Binary divisibility by 3*, run `1100` on it without
-leaving the page (the path lights up, then *Accepted*), and *Open in a new tab* puts it
-on the canvas with its tests.</sup>
+<sup>Press a machine to read about it. *Try it, and read more* opens its page, and *Open in a
+new tab* puts it on the canvas with its tests.</sup>
 
 - [What is in it](#what-is-in-it)
 - [Finding a machine](#finding-a-machine)
+- [Babel: every machine there is](#babel-every-machine-there-is)
 - [An entry page](#an-entry-page)
 - [Badges](#badges)
 - [My Library and offline use](#my-library-and-offline-use)
@@ -37,14 +40,12 @@ Fame*, and *Three ways to never halt*.
 Some entries and collections carry an **essay**: a write-up beside the machine, with
 figures drawn from the machine itself.
 
-![The Library, with one machine picked](media/library-discover.webp)
-
 ## Finding a machine
 
 The Library opens on every machine. The row along the top picks a kind, and the side
 narrows the list by what was checked, by machine type and by tag. Press a machine and
 the side is about it instead: what was checked, **Open in a new tab**, and **Compare**,
-which opens it beside your machine and finds the shortest word they disagree on. The search box takes plain words and
+which opens it beside your machine and looks for a word they disagree on. The search box takes plain words and
 `key:value` filters, which combine:
 
 | Filter | Finds |
@@ -70,8 +71,7 @@ accepts:{ab, aab, bab, abab} rejects:{a, b, aa, ba, bb, aba}
 ```
 
 Beside them, a search made only of `accepts:` and `rejects:` words also offers
-**the smallest DFA that agrees with all of them**, from **Babel**, the tab beside the
-Library (<kbd>3</kbd>), which numbers every machine of nine kinds. It is the smallest there is: no
+**the smallest DFA that agrees with all of them**, from [Babel](#babel-every-machine-there-is). It is the smallest there is: no
 DFA with fewer states gets every word right. Its page lists the shortest words it
 accepts, so you can see what your words left open and add one to settle it. The
 same words typed into Babel's own search box find the same machine.
@@ -91,7 +91,27 @@ its states are named.
 (any type), and for a finite automaton any entry that recognises the same language,
 however it is drawn. The result says which of the two it found.
 
-![Browsing Turing machines that halt](media/library-browse.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/library-halts-dark.webp">
+  <img src="media/library-halts-light.webp" alt="The machines checked to halt, many drawn as the space-time diagram of their run">
+</picture>
+
+## Babel: every machine there is
+
+**Babel**, below the Library in the bar on the left (<kbd>3</kbd>), is not a list of machines but
+all of them. It numbers every DFA, NFA, DBA, NBA, DPDA, NPDA, counter automaton and Turing
+machine (one-way and two-way tape), so each has an address, such as `dfa-3-2/977`, that opens
+the same machine for everyone. Nothing is stored: the machine is worked out from its number,
+on your device, and it works offline.
+
+Its box takes a number, an address, a regular expression, a machine code, or words to fit,
+like `accepts:{ab, aab} rejects:{a}`. **Find my machine** gives the address of the one on your
+canvas.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/babel-dark.webp">
+  <img src="media/babel-light.webp" alt="Babel: things to open, how a machine is a number, and the nine wings">
+</picture>
 
 ## An entry page
 
@@ -106,7 +126,10 @@ licence and its **machine code**. You do not need to open it to try it:
 - **Save** keeps a copy in My Library.
 - **More** downloads the `.automaton` file or copies a link to the entry.
 
-![An entry page](media/library-entry.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/library-entry-dark.webp">
+  <img src="media/library-entry-light.webp" alt="An entry page: the machine, its description, what the library checked, and its machine code">
+</picture>
 
 ## Badges
 
@@ -124,8 +147,6 @@ engine. Nothing on a listing is taken from the author except their words.
 The library lists each machine only once. Two submissions that are the same machine up
 to state names, layout and symbol order count as one, and the later one is refused.
 Two *different* machines that recognise the same language are both welcome.
-
-![What the library checks](media/library-badges.webp)
 
 ## My Library and offline use
 
@@ -156,8 +177,8 @@ server and nothing to sign in to inside the app. The form opens a GitHub issue, 
 filled in, on the library's repository. You need a GitHub account, and you are credited
 by it.
 
-1. Build the machine, give it a title and a description on its info card, and add test
-   words with their expected verdicts. Those become the **Tests pass** badge.
+1. Build the machine, give it a title and a description at the top of the Machine tab, and add
+   tests with their expected verdicts. Those become the **Tests pass** badge.
 2. Open **Submit a machine**. It runs the same checks CI will run and shows the badges
    the machine will earn, and anything that would stop it being published.
 3. Choose a licence and tags, optionally write an essay, and press **Submit on GitHub**.

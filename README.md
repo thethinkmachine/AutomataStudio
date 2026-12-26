@@ -4,8 +4,9 @@
 
 **An IDE for designing, simulating and analysing automata and formal languages.**
 
-Draw a machine, run it step by step, derive its language, put it through the textbook
-constructions, and take it out as a diagram, LaTeX or working code. It covers 31
+Build a machine as a drawing, a table or text. Run it a step at a time or millions of
+steps a second, test it, derive its language, put it through the textbook constructions,
+and take it out as a diagram, LaTeX or working code. It covers 31
 machine types, from DFAs to multi-tape Turing machines, Minsky register machines and
 ω-automata.
 
@@ -18,12 +19,14 @@ machine types, from DFAs to multi-tape Turing machines, Minsky register machines
 [Guides](#guides) ·
 [Cite](#citation)
 
-![An 8-tape Turing machine executing a stored program, one step per frame](docs/media/cpu.gif)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/cpu-dark.webp">
+  <img src="docs/media/cpu-light.webp" alt="A 15-tape Turing machine that is a CPU, running a program: its blocks on the left, its source in the middle, and its registers, program and memory on the right">
+</picture>
 
-<sup>A 5-bit accumulator CPU with a 19-opcode instruction set, built entirely as an 8-tape
-Turing machine: 614 states and 19,191 transitions in 40 nested building blocks. It
-runs a multiply-by-repeated-addition program from tape 1 and halts with 12 in the
-accumulator after 331 steps.</sup>
+<sup>A CPU built as one Turing machine: 15 tapes, 179 states and 2,044 moves, in building
+blocks. It is running a program that prints prime numbers. The diagram, the source and
+the registers are the same machine at the same step.</sup>
 
 </div>
 
@@ -56,10 +59,11 @@ You can use AutomataStudio in three ways.
 
 1. Choose a model from the picker, for example **DFA**.
 2. Use the **State** tool to place states and the **Transition** tool to connect
-   them, then double-click a state to mark it accepting.
-3. Type a word into the run box and step through it, or add it to the machine's
-   tests with the answer you expect.
-4. The Analyze tab derives the language for you: a regular expression, the
+   them. What you select is edited in the **Selection** tab, where a state is marked as
+   the start or accepting.
+3. Type a word into the run box and step through it, or add it to **Tests**, along the
+   bottom, with the answer you expect. The tests run again after every edit.
+4. The **Analyze** tab derives the language for you: a regular expression, the
    formal tuple, and an acceptance fingerprint.
 
 You can also skip drawing. The **Machine Wizard** builds a machine from your answers
@@ -67,25 +71,28 @@ to a few questions, **StateMate** builds one from a prompt, and the
 [machine library](https://thethinkmachine.github.io/automata-library/) has ready-made
 machines to open and remix.
 
-![A DFA for binary divisibility by five, open on the canvas](docs/media/hero.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/divisible-by-251-dark.webp">
+  <img src="docs/media/divisible-by-251-light.webp" alt="A DFA with 251 states in a circle, its 502 arrows forming a curve, part-way through a word">
+</picture>
 
-<sup>A five-state DFA that accepts binary multiples of 5. Its tests
-pass, it has no problems, and because it is a finite automaton the status bar says that
-what the app claims about its language can be proved.</sup>
+<sup>A DFA that accepts the binary numbers 251 divides, part-way through a word. It has a
+state for each remainder, and the curve is what its 502 arrows make. Because it is a finite
+automaton, the status bar says that what the app claims about its language can be
+proved.</sup>
 
 ## Guides
 
-Each part of the app has a guide of its own in [`docs/`](docs), with clips and
-screenshots:
+Each part of the app has a guide of its own in [`docs/`](docs), with pictures:
 
 | Guide | Covers |
 | --- | --- |
-| [The machine library](docs/library.md) | searching and running shared machines, badges, saving offline, submitting, updates and remixes |
+| [The machine library](docs/library.md) | searching and running shared machines, Babel, badges, saving offline, submitting, updates and remixes |
 | [Algorithms](docs/algorithms.md) | all 35 constructions, two-machine operations, the lexer generator |
 | [The grammar workbench](docs/grammar.md) | writing grammars, the 25 tools, CYK and derivations, conversions to and from the canvas |
 | [StateMate](docs/statemate.md) | setting up a provider, the build-and-verify pipeline, write modes, agentic mode, commands, privacy |
 | [The reference](docs/reference.md) | the machine pages, decidability and language classes |
-| [Building blocks](docs/building-blocks.md) | sub-machines, nesting and reuse, worked through on a small CPU |
+| [Building blocks](docs/building-blocks.md) | sub-machines, nesting and reuse, worked through on a CPU |
 | [The command line](docs/cli.md) | `automata` by task, with the full [command reference](docs/cli-reference.md) |
 | [The file format](docs/file-format.md) | writing a machine by hand, by script or with an AI assistant, for every machine type |
 | [AutomASM](docs/automasm.md) | a machine as text, a line per move, for the Source view, Git and the command line |
@@ -113,7 +120,7 @@ word `u(v)`. A multi-tape Turing machine can have any number of tapes.
   selected is edited in the panel beside it.
 - **Diagram, table or source.** The same machine as a drawing, as a transition table, or
   as text in [AutomASM](docs/automasm.md), one at a time or side by side. An edit in one
-  is an edit in all three.
+  is an edit in all three. The text editor renames, formats, folds blocks and has a minimap.
 - **Problems.** What is wrong with the machine is listed as you build it, with the fix
   where there is only one.
 - **Search.** <kbd>Ctrl</kbd>+<kbd>K</kbd> finds any command, state, workspace, library
@@ -123,22 +130,35 @@ word `u(v)`. A multi-tape Turing machine can have any number of tapes.
   every simulator and exporter sees an ordinary machine.
   See [docs/building-blocks.md](docs/building-blocks.md).
 - **Machine Wizard.** Builds or edits any machine type from a series of questions.
+- **Panels.** Drag any tab to the left, right or bottom panel, split a panel in two, or
+  press **Focus** to hide everything but the canvas.
 - **Workspaces and themes.** Edit in multiple tabs, choose from 35 light and dark themes, and use the
   mobile layout on small screens.
 
-![The Machine Wizard building a DFA for an even number of 1s, then running a test word](docs/media/wizard.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/cpu-source-dark.webp">
+  <img src="docs/media/cpu-source-light.webp" alt="The CPU as text: blocks inside blocks, some folded, one open, with a minimap of the whole file">
+</picture>
 
-<sup>**Machine Wizard.** Pick a model, name the alphabet, list the states, fill in the
-transitions from dropdowns, and add a test word. The machine is drawn in one step (one
-Ctrl+Z undoes it), and the test word becomes a chip on the info card that runs with one
-click — here `1001`, accepted.</sup>
+<sup>**Source.** The same CPU as text, 2,336 lines of it. Blocks fold to one line each, the
+block the run is in is marked, and the minimap shows the whole file.</sup>
 
-![Grouping states of a binary-addition Turing machine into two blocks, drilling into one, and running the machine](docs/media/blocks.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/cpu-alu-dark.webp">
+  <img src="docs/media/cpu-alu-light.webp" alt="Inside the ALU: an adder, logic, a comparator, flags and a shifter, each a block with its states drawn small">
+</picture>
 
-<sup>**Building blocks.** Two pairs of states in a binary-addition Turing machine are
-grouped into *decrement b* and *increment a*. Double-clicking a block opens it, with
-tabs showing where edges enter and leave; the breadcrumb leads back out. During the run
-on `101+11` the block that is executing lights up, down to the state inside it.</sup>
+<sup>**Building blocks.** Two levels into the CPU, inside its ALU. Each box is a block with
+what it holds drawn in it, lit where the run has been. The dashed tabs say where control
+comes from and goes to, and the path at the top leads back out.</sup>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/wizard-dark.webp">
+  <img src="docs/media/wizard-light.webp" alt="The Machine Wizard at the transitions step, a row for each move">
+</picture>
+
+<sup>**Machine Wizard.** Pick a model, name the alphabet, list the states and fill in the
+moves. The machine is drawn in one step, which one Ctrl+Z undoes.</sup>
 
 ### Running
 - **Step-by-step simulation** with a scrubber, a trace log in plain sentences, and a
@@ -146,13 +166,17 @@ on `101+11` the block that is executing lights up, down to the state inside it.<
 - **Tests** are saved with the machine and run again after every edit, across every
   CPU core when the list is long.
 - **Breakpoints** stop a run where it enters a state.
+- **Your own step.** Any state can have a button that runs to the next time the machine is
+  there, such as *Next instruction*, and one that goes back.
+- **Where the steps go** shows which blocks and states a run spent its time in.
 - **Tape lenses** say what a tape means, as a number, words, a list or text, so a machine
   with a computer built on it shows its registers, memory and output instead of cells.
   See [What a tape means](docs/automasm.md#what-a-tape-means).
 - **Just run** goes at millions of steps a second and past the step limit, for runs too
   long to step through.
-- **Compare** puts two workspaces side by side and finds the shortest word they
-  disagree on, or for finite automata proves that there is none.
+- **Compare** puts two workspaces side by side. For finite automata it finds the shortest
+  word they disagree on, or proves that there is none; for other machines it checks short
+  words.
 - **Nondeterminism** is shown as a computation tree. Turing machines can be proved to
   halt, or proved never to halt, beyond what a step budget can tell you.
 - **Language panel** shows the derived regular expression, the language class and an
@@ -160,20 +184,31 @@ on `101+11` the block that is executing lights up, down to the state inside it.<
 - **Space-time diagrams** draw a whole tape run, one row per step, with an overview of
   the run beside them. Runs of millions of steps stay responsive.
 
-![Stepping the word 1100100 through the DFA](docs/media/simulate.gif)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/maze-dark.webp">
+  <img src="docs/media/maze-light.webp" alt="The CPU after 8.6 million steps, its output a corridor drawn in characters, with its memory above and where the steps went below">
+</picture>
 
-<img src="docs/media/multitape.gif" alt="A four-tape Turing machine's tape tracker during a run" width="300">
+<sup>**A 3D maze on a Turing machine.** The CPU above has run a ray caster for 8,586,433
+steps with **Just run**. Lenses show its memory and, as text, the corridor it drew.</sup>
 
-<sup>Top: the divisibility DFA accepting `1100100` (100 in binary). Bottom: a four-tape
-ALU computing 11 + 6 = 17, with each tape drawn as its model defines it.</sup>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/busy-beaver-dark.webp">
+  <img src="docs/media/busy-beaver-light.webp" alt="The space-time diagram of the BB(5) champion, all 47,176,870 steps, beside its five states">
+</picture>
 
-![The space-time diagram of the BB(2,4) champion, computed to its halt after 3,932,964 steps](docs/media/spacetime.webp)
+<sup>**Space-time diagram** of the BB(5) busy beaver champion, the five-state machine that
+runs longest before it halts. The overview on the right is the whole run, all 47,176,870
+steps; the left is a few hundred of them, cell by cell.</sup>
 
-<sup>**Space-time diagram** of the BB(2,4) busy beaver champion
-(`1RB2LA1RA1RA_1LB1LA3RB1RZ`), the two-state, four-symbol machine that runs longest
-before halting. It plays a few dozen steps cell by cell, then *Compute the rest* runs
-all 3,932,964 steps in about five seconds. The widened overview shows the whole run,
-and *Jump to end* lands on the halt: 2,050 non-blank cells.</sup>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/compare-dark.webp">
+  <img src="docs/media/compare-light.webp" alt="Two 251-state machines side by side, with the shortest word they disagree on">
+</picture>
+
+<sup>**Compare.** Two machines with 251 states and one arrow between them that differs. The
+shortest word they disagree on is `1010110110001011`, and the table shows
+where the two paths part.</sup>
 
 ### Grammars
 The grammar workbench has 25 tools for inspecting, normalising, parsing, deciding and
@@ -181,17 +216,21 @@ converting grammars. They include FIRST/FOLLOW, Chomsky classification, CNF and 
 removal of ε, unit, useless and left-recursive rules, left factoring, CYK, parse trees,
 derivations, ambiguity witnesses, LL(1) tables, and conversion to and from the canvas.
 
-![Typing a grammar, filling a CYK table step by step, and finding an ambiguity witness](docs/media/grammar.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/grammar-ambiguity-dark.webp">
+  <img src="docs/media/grammar-ambiguity-light.webp" alt="An expression grammar and two different parse trees for id+id*id">
+</picture>
 
-<sup>The grammar is checked as you type it. CYK fills its table one span at a time on
-`aabb` (using the Chomsky normal form it converted to, which is shown below the table).
-*Look for ambiguity* then finds two different parse trees for `ababab`, which proves the
-grammar is ambiguous.</sup>
+<sup>The grammar is checked as you type it, with its tests under the rules. *Look for
+ambiguity* has found two different parse trees for `id+id*id`, which proves the grammar is
+ambiguous.</sup>
 
 More in [the grammar workbench guide](docs/grammar.md).
 
 ### Import, export and sharing
 - **Import:** JFLAP `.jff` (including 6.1 blocks), XState, SCXML, and machine codes.
+- **Share** has all the ways out: copy a link, or download the machine, a picture, or code
+  and other formats.
 - **Diagrams:** PNG and SVG, with text converted to outlines. Either can embed the
   workspace, so dropping it back on the canvas resumes editing.
 - **Interchange:** Graphviz DOT, TikZ/LaTeX, CSV and Markdown transition tables, and
@@ -212,13 +251,14 @@ never written to a saved file. Every candidate machine is run on the real simula
 before you see it, and you choose whether StateMate asks, proposes or applies changes
 automatically.
 
-![StateMate building a pushdown automaton for balanced brackets from a one-line prompt](docs/media/statemate.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/statemate-dark.webp">
+  <img src="docs/media/statemate-light.webp" alt="StateMate proposing a change to a DFA, drawn dashed over the diagram, with the list of what changes">
+</picture>
 
-<sup>One prompt, *a pushdown automaton that accepts balanced strings of ( ) and [ ]*. The
-proposal arrives as a diff with its test words already run (5/5 checks). Apply draws
-it, and `([])` is accepted. Recorded through the repository's agent bridge
-(tools/agent-bridge), so the answer goes
-through the same parse, lint and verify steps as one from any provider.</sup>
+<sup>Asked to *make it reject the empty word*, StateMate proposes a new start state, drawn
+dashed until you apply it, and says that all five of the machine's own tests still pass.
+The model's answer in this picture was supplied by hand; everything after it is the app.</sup>
 
 More in [the StateMate guide](docs/statemate.md).
 
@@ -228,7 +268,13 @@ accept), run in place, open on your canvas, save for offline use, remix, and add
 Every badge on a listing (tests pass, deterministic, minimal, halts, never halts) comes
 from the library's CI running the machine, not from its author.
 
-![Searching the library, trying a word on an entry and opening it on the canvas](docs/media/library.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/library-dark.webp">
+  <img src="docs/media/library-light.webp" alt="The Library, with a sliding puzzle picked and described beside the list">
+</picture>
+
+**Babel**, beside it, numbers every machine of nine kinds, so any machine has an address
+and any list of words has a smallest DFA you can open.
 
 More in [the library guide](docs/library.md).
 
@@ -247,17 +293,23 @@ its result in a new tab or on the canvas:
 - **A universal Turing machine** visualiser, and a **lexer generator** that compiles
   token rules into one minimal DFA and emits it as JavaScript, Python or C
 
-![An NFA made deterministic a step at a time, then checked for the smallest DFA](docs/media/algorithms.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/algorithms-dark.webp">
+  <img src="docs/media/algorithms-light.webp" alt="The subset construction part-way through: an NFA with five states on the left, the DFA being built on the right">
+</picture>
 
-<sup>*Ends in 01*, an NFA with 3 states, walked through the subset construction: each step
-lights the moves it reads on the left and adds what they make on the right. The DFA
-opens in a tab of its own, and table filling then shows that it is already minimal. More in [the Algorithms guide](docs/algorithms.md).</sup>
+<sup>The subset construction on *1 in the fourth place from the end*, at step 19 of 34. The
+move it reads is lit on the left and what it makes on the right. The NFA has 5 states and
+the DFA will have 16. More in [the Algorithms guide](docs/algorithms.md).</sup>
 
 A built-in **reference** has a page for every machine type, covering its formal
 definition and what it can and cannot recognise. It also has sections on decidability
 (Rice's theorem, reductions, diagonalisation) and on language classes.
 
-![The reference page for a DFA](docs/media/reference.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/reference-dark.webp">
+  <img src="docs/media/reference-light.webp" alt="The reference page for an NPDA, with the parts of the open machine beside it">
+</picture>
 
 More in [the reference guide](docs/reference.md).
 

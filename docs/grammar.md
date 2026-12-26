@@ -6,11 +6,13 @@ language, and convert it to and from machines on the canvas.
 
 Open it with **Grammar** in the bar on the left, or <kbd>5</kbd> on the canvas.
 
-![Typing a grammar, filling a CYK table step by step, and finding an ambiguity witness](media/grammar.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/grammar-dark.webp">
+  <img src="media/grammar-light.webp" alt="The grammar workbench: an expression grammar with its tests, its overview, and the list of tools">
+</picture>
 
-<sup>The grammar is checked as you type it. CYK fills its table one span at a time on
-`aabb`, then *Look for ambiguity* finds two different parse trees for `ababab`, which proves
-the grammar ambiguous.</sup>
+<sup>An expression grammar with its tests under it, what the workbench knows about it beside
+it, and the tools on the right.</sup>
 
 - [Writing a grammar](#writing-a-grammar)
 - [The tools](#the-tools)
@@ -70,8 +72,6 @@ tab.
 The grammar is saved with the workspace and is on the undo stack. A run of keystrokes
 is one undo step.
 
-![The overview of an expression grammar](media/grammar-overview.webp)
-
 ## The tools
 
 | Group | Tools |
@@ -98,9 +98,17 @@ is one undo step.
 - **Is L(G) finite?** answers with the cycle that makes it infinite (through symbols
   that are both reachable and generating), or, when it is finite, lists every word.
 
-![The LL(1) table for the expression grammar, with its conflicts](media/grammar-ll1.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/grammar-ll1-dark.webp">
+  <img src="media/grammar-ll1-light.webp" alt="The LL(1) table for the expression grammar, with its conflicts">
+</picture>
 
 ## Parsing: CYK and derivations
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/grammar-cyk-dark.webp">
+  <img src="media/grammar-cyk-light.webp" alt="The CYK table for baaba, filled, above the Chomsky normal form it was built from">
+</picture>
 
 There are two engines, and each has its own job.
 
@@ -115,6 +123,11 @@ There are two engines, and each has its own job.
 two proves the grammar ambiguous. Finding one is evidence, not proof: another word may
 still be ambiguous, and whether a grammar is ambiguous at all is undecidable. The tool
 says which of the two you are looking at.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/grammar-ambiguity-dark.webp">
+  <img src="media/grammar-ambiguity-light.webp" alt="Two different parse trees for id+id*id">
+</picture>
 
 ## Transforms show their working
 
@@ -132,7 +145,10 @@ establish first:
 The tests check every transform by comparing the language before and after, word by
 word up to a length, across several grammars.
 
-![Removing left recursion from the expression grammar](media/grammar-left-recursion.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/grammar-left-recursion-dark.webp">
+  <img src="media/grammar-left-recursion-light.webp" alt="Removing left recursion from the expression grammar, a step at a time">
+</picture>
 
 ## Converting to and from the canvas
 
