@@ -20,13 +20,15 @@ machine types, from DFAs to multi-tape Turing machines, Minsky register machines
 [Cite](#citation)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/media/cpu-dark.webp">
-  <img src="docs/media/cpu-light.webp" alt="A 15-tape Turing machine that is a CPU, running a program: its blocks on the left, its source in the middle, and its registers, program and memory on the right">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/strand-os-dark.webp">
+  <img src="docs/media/strand-os-light.webp" alt="An operating system running on a Turing machine in AutomataStudio, beside its source and its diagram: a state machine is drawn in its paint program, a C program is compiled and run, a small neural network learns XOR, a chess game is opened and the Mandelbrot set is drawn">
 </picture>
 
-<sup>A CPU built as one Turing machine: 15 tapes, 179 states and 2,044 moves, in building
-blocks. It is running a program that prints prime numbers. The diagram, the source and
-the registers are the same machine at the same step.</sup>
+<sup>An operating system on one Turing machine: 15 tapes, 179 states and 2,044 moves. It paints,
+compiles C, trains a small neural network, has a chess board and draws the Mandelbrot set, here
+in thirteen billion steps with the waits cut out. The machine is
+[STRAND-15](https://github.com/thethinkmachine/strand-15); its source, its diagram and its
+screen are side by side.</sup>
 
 </div>
 
@@ -87,6 +89,11 @@ Each part of the app has a guide of its own in [`docs/`](docs), with pictures:
 
 | Guide | Covers |
 | --- | --- |
+| [Your first machine](docs/first-machine.md) | drawing, testing and running a DFA from an empty canvas, in eight short steps |
+| [Running a machine](docs/running.md) | playing a word, breakpoints, traces and space-time, tests, machines that never halt, comparing two |
+| [Setting and solving exercises](docs/exercises.md) | making a task from a machine, how answers are checked, grading a class |
+| [Save, share and export](docs/sharing.md) | where work is kept, links, files, pictures, LaTeX and code, opening JFLAP and others |
+| [Make it yours](docs/settings.md) | panels, themes, shortcuts, the text editor, notation, moving settings to another computer |
 | [The machine library](docs/library.md) | searching and running shared machines, Babel, badges, saving offline, submitting, updates and remixes |
 | [Algorithms](docs/algorithms.md) | all 35 constructions, two-machine operations, the lexer generator |
 | [The grammar workbench](docs/grammar.md) | writing grammars, the 25 tools, CYK and derivations, conversions to and from the canvas |
@@ -95,6 +102,7 @@ Each part of the app has a guide of its own in [`docs/`](docs), with pictures:
 | [Building blocks](docs/building-blocks.md) | sub-machines, nesting and reuse, worked through on a CPU |
 | [The command line](docs/cli.md) | `automata` by task, with the full [command reference](docs/cli-reference.md) |
 | [The file format](docs/file-format.md) | writing a machine by hand, by script or with an AI assistant, for every machine type |
+| [Make a machine you can play](docs/play.md) | from an empty page to a small game in five steps, drawn on a tape and played with the arrow keys |
 | [AutomASM](docs/automasm.md) | a machine as text, a line per move, for the Source view, Git and the command line |
 | [Privacy](docs/privacy.md) | what the website measures, what it never sends, and how to turn it off |
 
@@ -120,7 +128,8 @@ word `u(v)`. A multi-tape Turing machine can have any number of tapes.
   selected is edited in the panel beside it.
 - **Diagram, table or source.** The same machine as a drawing, as a transition table, or
   as text in [AutomASM](docs/automasm.md), one at a time or side by side. An edit in one
-  is an edit in all three. The text editor renames, formats, folds blocks and has a minimap.
+  is an edit in all three. The text editor renames, formats, folds blocks and has a minimap,
+  snippets, Vim keys if you want them, and a font and colours of its own.
 - **Problems.** What is wrong with the machine is listed as you build it, with the fix
   where there is only one.
 - **Search.** <kbd>Ctrl</kbd>+<kbd>K</kbd> finds any command, state, workspace, library
@@ -134,6 +143,17 @@ word `u(v)`. A multi-tape Turing machine can have any number of tapes.
   press **Focus** to hide everything but the canvas.
 - **Workspaces and themes.** Edit in multiple tabs, choose from 35 light and dark themes, and use the
   mobile layout on small screens.
+- **Your own keys.** Any shortcut can be changed, starting from the app's keys or from those of
+  VS Code or Notepad++.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/cpu-dark.webp">
+  <img src="docs/media/cpu-light.webp" alt="A 15-tape Turing machine that is a CPU, running a program: its blocks on the left, its source in the middle, and its registers, program and memory on the right">
+</picture>
+
+<sup>**A CPU at work.** The machine from the top of this page, in building blocks, running a program
+that prints prime numbers. The diagram, the source and the registers are the same machine at
+the same step.</sup>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/cpu-source-dark.webp">
@@ -142,6 +162,14 @@ word `u(v)`. A multi-tape Turing machine can have any number of tapes.
 
 <sup>**Source.** The same CPU as text, 2,336 lines of it. Blocks fold to one line each, the
 block the run is in is marked, and the minimap shows the whole file.</sup>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/editor-settings-dark.webp">
+  <img src="docs/media/editor-settings-light.webp" alt="The Editor settings: font, spacing and colours, with a sample beside them">
+</picture>
+
+<sup>**Your own editor.** The Source view in the font and colours you like. The sample shows each
+change before you apply it.</sup>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/cpu-alu-dark.webp">
@@ -172,8 +200,12 @@ moves. The machine is drawn in one step, which one Ctrl+Z undoes.</sup>
 - **Tape lenses** say what a tape means, as a number, words, a list or text, so a machine
   with a computer built on it shows its registers, memory and output instead of cells.
   See [What a tape means](docs/automasm.md#what-a-tape-means).
+- **Pictures, keys and the mouse.** A tape can be a picture, a drawing or a page of text, and
+  a machine can read keys and the mouse as it runs, so a Turing machine can be a program you
+  use or a game you play. The picture can float in a window of its own.
+  [Make a machine you can play](docs/play.md) builds one from an empty page.
 - **Just run** goes at millions of steps a second and past the step limit, for runs too
-  long to step through.
+  long to step through. A long input can be opened from a `.word` file.
 - **Compare** puts two workspaces side by side. For finite automata it finds the shortest
   word they disagree on, or proves that there is none; for other machines it checks short
   words.
@@ -183,6 +215,22 @@ moves. The machine is drawn in one step, which one Ctrl+Z undoes.</sup>
   acceptance fingerprint.
 - **Space-time diagrams** draw a whole tape run, one row per step, with an overview of
   the run beside them. Runs of millions of steps stay responsive.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/dragon-curve-dark.webp">
+  <img src="docs/media/dragon-curve-light.webp" alt="A dragon curve in a window over the machine that drew it">
+</picture>
+
+<sup>**A drawing on a tape.** A machine of 29 states writes the moves of a pen, and the app draws
+them: a dragon curve of 2,048 lines, in a window over the diagram.</sup>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/falling-dot-dark.webp">
+  <img src="docs/media/falling-dot-light.webp" alt="A small game: a dot has landed on a green pad, beside the machine as a diagram and as text">
+</picture>
+
+<sup>**A game on a tape.** Steer the falling dot onto the pad. Landing is accepting, so the words
+this machine accepts are the ways to win. [The guide](docs/play.md) builds it in five steps.</sup>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/maze-dark.webp">

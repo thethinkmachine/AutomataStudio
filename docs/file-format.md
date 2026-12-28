@@ -379,10 +379,13 @@ is the best place to explain the machine to whoever studies it:
   `abba,ε` for a multi-tape machine, `3, 4` for a Minsky machine.
 - **`lenses`** say how the tapes of a Turing machine are shown, and never change a run:
   `{ "tape": 1, "kind": "number", "name": "ACC" }`. `tape` counts from 0 and `kind` is
-  `number`, `words`, `list` or `text`. What each can also say is in
+  `number`, `words`, `list`, `text`, `picture` or `drawing`. A picture has `row`, how many cells
+  wide it is, and may have `colours`, pairs of a symbol and a colour, and `atStep`, true
+  when it is drawn only at the state in `step` below. What each can also say is in
   the AutomASM guide; the fields are `split`, `row`, `skip`,
   `lowFirst`, `signed`, `binary`, `newLine`, `ends`, and `says` for a list's names.
 - **`step`** is the state the Run panel's own step button goes to: `{ "at": "s4", "name": "Next instruction" }`.
+- **`keys`** is what keys pressed during a Just run write for the machine to read: `{ "tape": 8, "at": "s12", "keys": [["up", "1;"]] }`. `tape` counts from 0, and `at`, if it is there, is the state that reads them. The key `nothing` is what is written when none is down; with a `drawing` lens, only once the drawing has set a pace.
 
 ## Before you hand it over
 
@@ -396,6 +399,16 @@ is the best place to explain the machine to whoever studies it:
 - The fields are the ones listed for the type, spelled the same way: `dir`, not `move`, and
   `output`, not `out`.
 - The result is plain JSON, with no comments and no trailing commas.
+
+## A word in a file
+
+A `.word` file holds one input word as plain text, just as you would type it in the run box.
+Open it or drop it on the window and the word goes in the run box of the machine that is
+open; the machine itself does not change. A line break at the end is left out. It is the
+easy way to give a machine a very long word, such as a program for a computer built as a
+Turing machine.
+
+On the command line, `automata run machine.automaton < game.word` reads the same file.
 
 ## Other formats the app opens
 
