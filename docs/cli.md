@@ -247,7 +247,7 @@ automata profile tm.automaton --to 12
 ```text
 $ automata lint messy.automaton
   warning unreachable     Unreachable from the start: spare.
-  warning not-in-sigma    Transitions read symbols that are not in Σ: 2.
+  error   not-in-sigma    Transitions read symbols that are not in Σ: 2.
   warning duplicate-edge  Transitions t1 and t9 are identical.
   error   branches        DFA branches at even on 1 — DFA already has δ(even, '1'). Each (state, symbol) pair must be unique.
 ```

@@ -2,6 +2,8 @@
 
 Every machine in AutomataStudio can be read and edited as text, a line per move. In the app it is the **Source** view, beside Diagram and Table. On disk it is an `.automasm` file, which the app opens and the [command line](cli.md) reads and writes, so a machine can live in Git and two versions of it can be compared line by line.
 
+This is **AutomASM 1.0**. A file written for it means the same in every later version.
+
 ```
 dfa "Multiples of 3"
 alphabet 0 1
@@ -25,14 +27,16 @@ test reject 10
 ## The rules
 
 - The first line says what kind of machine it is, and its name in quotes if it has one.
-- `alphabet` lists the symbols it reads.
-- A state opens with `state` and its name, or with `start`, `accept` or both. Its moves are the lines under it.
+- `alphabet` lists the symbols it reads. Every machine has this line, before its first state, and every symbol a move uses is listed there or in the lines for what it stores and prints.
+- A state opens with `state` and its name, or with `start`, `accept`, or both in that order. Its moves are the lines under it, all indented the same.
 - A move is what it reads, an arrow, and where it goes: `0 -> r1`. Several symbols share a line with commas between them, `0, 1 -> r1`, and several states with spaces, `0 -> r0 r1`.
-- A name or a symbol that is not one plain word goes in quotes: `state "count a"`. So does one that is a word of the language: `start "start"`.
-- `#` starts a comment, which is saved with the machine.
+- A name or a symbol that is not one plain word goes in quotes: `state "count a"`. So does one of [the words kept for the language](#words-kept-for-the-language): `start "start"`.
+- `#` starts a comment, with a space before it, and is saved with the machine. The symbol # is written `"#"`.
 - Where states stand is not in the text. On the diagram each keeps its place, and a new one is placed for you.
 
-These symbols are spelled out: `eps` for the empty word ε, `any` for Σ, any symbol at all, on a tape a blank too, `blank` for an empty tape cell, `leftend` and `rightend` for the ends of a bounded tape.
+These symbols are spelled out: `eps` for the empty word ε, `any` for Σ, any symbol at all, on a tape a blank too, `blank` for an empty tape cell, `leftend` and `rightend` for the ends of a bounded tape. No letter is special: `ε`, `*` and `_` are symbols like any other.
+
+**When a machine can make only one move.** In a deterministic machine two moves that could both be made are a mistake, and it is not run until one goes. A move on a symbol and one on `any` can stand together: the one on the symbol is made, and `any` is for the rest.
 
 ## Each kind of machine
 
@@ -40,7 +44,7 @@ These symbols are spelled out: `eps` for the empty word ε, `any` for Σ, any sy
 | --- | --- |
 | `dfa` `nfa` `enfa` `2dfa` `2nfa` `pfa` | finite automata, two-way ones and the probabilistic one |
 | `dba` `dcoba` `dpa` `dwa` `nba` `ncoba` `npa` `nwa` | automata on infinite words |
-| `pda` `dpda` `npda` `2pda` `queue` `counter` `epda` | automata with a stack, two stacks, a queue, a counter, or a stack of stacks |
+| `dpda` `npda` `2pda` `queue` `counter` `epda` | automata with a stack, two stacks, a queue, a counter, or a stack of stacks |
 | `tm` `ndtm` `mtm` `lba` `itm` `minsky` | Turing machines and the register machine |
 | `moore` `mealy` `fst` `pdt` `2dft` | transducers |
 
@@ -60,7 +64,9 @@ What a move does beyond going somewhere is said in words after it, with commas b
 | Probabilistic | `a -> q1, chance 0.5` |
 | Register | `add 1 to x -> q2`, `subtract 1 from x -> q2`, `if x is 0 -> q3`, `eps -> q4` |
 
-What is empty is left out: a move that pops nothing has no `pop`, and one that prints nothing has no `print`. A Turing move with no `write` leaves the cell as it is, and one with no `move` stays.
+What is empty is left out: a move that pops nothing has no `pop`, and one that prints nothing has no `print`. A Turing move with no `write` leaves the cell as it is, and one with no `move` stays. A two-way machine always says where its head goes.
+
+There is no plain `pda`, since the name is used for both kinds: a file says `dpda` when only one move can be made at a time, and `npda` when there is a choice.
 
 A Moore state prints, `state q1 prints 0`, and a parity state has a priority, `state q1 priority 2`.
 
@@ -72,9 +78,9 @@ Lines at the top say what else the machine has, when it has it:
 | `output 0 1` | the symbols it prints |
 | `tapes 3`, `two-way tape` | how many tapes, and that they run on to the left |
 | `registers x in, y in, z out, t` | its registers, and which hold the input and the answer |
-| `accepts by empty stack` | an empty stack (or queue) accepts, not a state |
+| `accepts by empty stack` | a stack with nothing on it but the bottom symbol accepts, not a state. A queue says `empty queue` |
 | `ends by empty stack` | the same for a pushdown transducer that only prints |
-| `accepts above 0.5` | the chance a probabilistic machine needs |
+| `accepts above 1/2` | the chance a probabilistic machine must be above. It always says one |
 | `accepts by state` | a transducer that also accepts and rejects |
 | `bottom $` | the symbol the stack starts with, when it is not Z |
 
@@ -231,6 +237,8 @@ test accept 1011 as "11 + 1"       # a name for it
 test accept 3, 4 gives 12          # a register machine's input
 ```
 
+A word has to be one the machine can be given. `leaves` is not for an `ndtm`, whose runs can each leave something else, and a transducer with several outputs passes when it can print what the test says.
+
 `automata test machine.automasm` runs them, what is left on the tape included. `about "…"` holds the machine's description.
 
 ## Blocks
@@ -254,6 +262,22 @@ accept done
 
 A move to the block goes to its `start` state. When that state is inside a block within it, and is not where the inner block starts, the first line says so: `block outer starts at inner/begin`. `exit` marks a state the block is left from, and after the arrow is where control goes, outside. An exit can carry another name: `exit yes as "they match" -> next`. Names inside a block are its own, so both this block and the machine can have a `done`; from inside, `/done` is the machine's.
 
+## Versions
+
+`automasm 1` on the first line says which version a file needs. It can be left out, which means 1.0. An app that is too old for a file says so instead of reading it wrong.
+
+**Files from before 1.0.** AutomataStudio 4.0 wrote a few things that 1.0 does not allow, such as a block called `Start` without quotes, or `leftend` on a tape that has no ends. The app brings such a file up to date when you open it and tells you, and `automata convert old.automasm -o new.automasm` does the same.
+
+### Words kept for the language
+
+As names or symbols these go in quotes, in small letters or capitals:
+
+`about` `accept` `accepts` `alphabet` `any` `as` `at` `automasm` `blank` `block` `bottom` `ends` `eps` `exit` `gives` `leaves` `leftend` `output` `prints` `priority` `queue` `registers` `reject` `rightend` `stack` `start` `starts` `state` `tape` `tapes` `test` `two-way`
+
+These mean nothing yet, and are kept for later versions: `always` `assert` `define` `each` `else` `except` `expect` `export` `for` `from` `if` `import` `include` `let` `macro` `never` `not` `param` `repeat` `template` `type` `unless` `use` `version` `when` `where` `with`
+
+The list never grows in version 1. Other words, such as `write`, `push` and `in`, are free.
+
 ## In the app
 
 <picture>
@@ -261,7 +285,7 @@ A move to the block goes to its `start` state. When that state is inside a block
   <img src="media/cpu-source-light.webp" alt="A CPU as text: blocks inside blocks, some folded, one open, with a minimap of the whole file">
 </picture>
 
-The text and the diagram are one machine. A line that reads is applied as soon as you stop typing, as one undo step. A line that does not is marked with what is wrong and often a fix to press, and the diagram stays as it last read. What the checks find is on the lines too.
+The text and the diagram are one machine. A line that reads is applied as soon as you stop typing, as one undo step. A line that does not is marked with what is wrong and often a fix to press, and the diagram stays as it last read. A machine that can be drawn but not run yet, such as one with no start state, is drawn, and says why it cannot run. What the checks find is on the lines too.
 
 The text can stand beside the diagram, on either side of it. A− and A+ over it change its size, and Settings → Editor has the rest: line numbers, wrapping, suggestions, and whether it follows a run.
 

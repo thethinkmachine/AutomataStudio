@@ -255,9 +255,10 @@ symbol (or `ε`), takes `pop` off the store and puts `push` on it:
 - **`push`** is a string of store symbols, or `ε` to push nothing. Each character is one
   symbol, and the **leftmost ends up on top**: popping `Z` and pushing `AZ` puts `A` on top
   of `Z`. So stack symbols are single characters.
-- **How it accepts is `config.pdaParadigm`.** `"explicit"` (the default) starts the stack
-  holding `Z` and accepts when the input is used up in an accepting state. `"empty"` starts
-  the store empty and accepts when the input is used up with the store empty.
+- **How it accepts is `config.pdaParadigm`.** The stack starts holding `Z`. `"explicit"` (the
+  default) accepts when the input is used up in an accepting state. `"empty"` accepts when
+  the input is used up with nothing on the stack, or only one `Z`. A queue that accepts this
+  way starts with nothing in it, and has to end so.
 
 The others work the same way, with these differences:
 

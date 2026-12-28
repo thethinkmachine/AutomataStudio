@@ -205,9 +205,10 @@ automata lint <machine ...>
 Findings are errors (the machine cannot be run as drawn), warnings (almost
 always a mistake) and infos (worth knowing, often deliberate):
 
-  no-start, dangling-edge, branches, guard          errors
-  unreachable, dead, no-accepting, not-in-sigma,
-  duplicate-edge, duplicate-name, no-priority,
+  no-start, dangling-edge, branches, guard,
+  not-in-sigma, not-in-gamma, text                  errors
+  unreachable, dead, no-accepting, duplicate-edge,
+  duplicate-name, no-priority,
   keys-anywhere                                     warnings
   unused-symbol, missing-move, sinks,
   could-be-dfa, no-blank-move                       info
