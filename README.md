@@ -115,12 +115,13 @@ Each part of the app has a guide of its own in [`docs/`](docs), with pictures:
 | Finite automata | DFA, NFA, ε-NFA, 2DFA, 2NFA, PFA |
 | ω-automata | DBA, DcoBA, DPA, DWA, NBA, NcoBA, NPA, NWA |
 | Memory automata | DPDA, NPDA, Queue Automaton, Counter Automaton, 2-Stack PDA, Embedded PDA |
-| Turing machines | TM, NDTM, Multi-tape TM, LBA, Two-way infinite TM |
+| Turing machines | TM, NDTM, Multi-tape TM, LBA, Minsky register machine |
 | Transducers | Moore, Mealy, FST, Pushdown Transducer, Two-way Transducer |
 
 The ω-automata are deterministic and nondeterministic variants of four acceptance
 conditions (Büchi, co-Büchi, parity and weak), and their input is an ultimately periodic
-word `u(v)`. A multi-tape Turing machine can have any number of tapes.
+word `u(v)`. A Turing machine's tape can be infinite to the right or
+in both directions, and a multi-tape one can have any number of tapes.
 
 ### Building
 - **Canvas.** Draw states and transitions, bend edges, and arrange the diagram
@@ -467,14 +468,14 @@ please cite it. GitHub's **"Cite this repository"** button (from
   author  = {Chaubey, Shreyan},
   title   = {{AutomataStudio}: An {IDE} for Designing, Simulating and Analysing Automata},
   year    = {2026},
-  version = {4.1.6},
+  version = {4.2.0},
   url     = {https://github.com/thethinkmachine/AutomataStudio},
   note    = {Software}
 }
 ```
 
 > Chaubey, S. (2026). *AutomataStudio: An IDE for designing, simulating and analysing
-> automata* (Version 4.1.6) [Computer software].
+> automata* (Version 4.2.0) [Computer software].
 > https://github.com/thethinkmachine/AutomataStudio
 
 Cite the version you actually used, so that others can reproduce your results. If you

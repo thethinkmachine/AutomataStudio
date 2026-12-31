@@ -33,7 +33,7 @@ computational power — placing one *inlines* its states into the machine, and t
 proof that blocks change nothing is that expansion. What they buy is legibility
 and reuse.
 
-Blocks are a feature of the **Turing machines** — `TM`, `NDTM`, `MTM`, `LBA`, `ITM` —
+Blocks are a feature of the **Turing machines** — `TM`, `NDTM`, `MTM`, `LBA` —
 and of the **Minsky register machine**. Control leaves a block along an edge that
 consumes nothing: on a Turing machine one that reads anything, puts it back and does
 not move (`Σ / Σ, S`), and on a register machine a plain jump (`ε`). Only a machine

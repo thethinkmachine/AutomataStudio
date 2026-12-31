@@ -20,8 +20,8 @@ at the run, or at many runs, in more depth.
 
 ## Running a word
 
-Type a word in the box and press Enter. The word box in the header does the same from any
-tab. An empty box runs the empty word.
+Type a word in the box and press Enter. The word box under the canvas does the same from
+any tab. An empty box runs the empty word.
 
 The controls under the box go to the start, back a step, forward a step, or to the end, and
 the slider goes anywhere. The dial sets the speed, up to **Max**. The canvas lights the
@@ -116,6 +116,23 @@ and ε-NFAs, and **Can only be tested** for the rest.
 **Just run**, on one-tape and multi-tape Turing machines, goes at millions of steps a second and past the
 limit. It keeps no steps, so you cannot go back through them, but it can reach the end of a
 run of billions.
+
+What makes it fast is a **compiler**, and Settings → Simulation has a choice of them. **Stable** is
+the best all-rounder. **Long scans** is experimental, and is faster on machines that go over long
+stretches of tape. **No compiler** works every step out the plain way, to check the others against.
+The answer is always the same. Hold the pointer over the speed to see which one is running.
+
+### Saving a point
+
+Press **Save point** while it runs to keep where it is. The run carries on. The point is listed under
+the player, and **Continue** goes on from it, today or another day.
+
+- **You do not have to remember to.** A long run you stop, reset or close is kept as **Where you
+  left off**. While it runs it is also kept about once a minute.
+- **Points belong to the machine.** Open the same file again and they are there. If you have changed
+  the machine since, the point says so, and continues by the new rules.
+- **They stay in this browser**, or in the desktop app. They are not part of the file, so they do
+  not go with it to another computer.
 
 A machine that draws or reads keys as it runs is played this way too.
 [Make a machine you can play](play.md) builds one.

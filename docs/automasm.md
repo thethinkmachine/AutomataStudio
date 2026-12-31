@@ -45,7 +45,7 @@ These symbols are spelled out: `eps` for the empty word ε, `any` for Σ, any sy
 | `dfa` `nfa` `enfa` `2dfa` `2nfa` `pfa` | finite automata, two-way ones and the probabilistic one |
 | `dba` `dcoba` `dpa` `dwa` `nba` `ncoba` `npa` `nwa` | automata on infinite words |
 | `dpda` `npda` `2pda` `queue` `counter` `epda` | automata with a stack, two stacks, a queue, a counter, or a stack of stacks |
-| `tm` `ndtm` `mtm` `lba` `itm` `minsky` | Turing machines and the register machine |
+| `tm` `ndtm` `mtm` `lba` `itm` `minsky` | Turing machines and the register machine. `itm` is short for a `tm` with a `two-way tape`, and the app writes it as that |
 | `moore` `mealy` `fst` `pdt` `2dft` | transducers |
 
 What a move does beyond going somewhere is said in words after it, with commas between:

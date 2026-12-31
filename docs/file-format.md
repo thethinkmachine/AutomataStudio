@@ -175,7 +175,6 @@ else is refused.
 | `NDTM` | Nondeterministic Turing machine | `ndtm-classic` | `write`, `dir` |
 | `MTM` | Multi-tape Turing machine | `mtm-palindrome` | `tapeSyms`, `tapeWrites`, `tapeDirs` |
 | `LBA` | Linear bounded automaton | `lba-classic` | `write`, `dir` |
-| `ITM` | Two-way infinite Turing machine | `ittm-classic` | `write`, `dir` |
 | `Minsky` | Minsky register machine | `minsky-add` | `reg`, `op` (no `symbol`) |
 | `Moore` | Moore machine | `moore-classic` | — (states carry `output`) |
 | `Mealy` | Mealy machine | `mealy-classic` | `output` |
@@ -188,10 +187,12 @@ else is refused.
 
 **Don't worry about choosing between the deterministic and nondeterministic type.** The
 app checks what δ actually does when it opens the file. A `TM` whose δ branches opens as an
-`NDTM`, and a `DPDA` whose δ branches opens as an `NPDA`, so either name works (and so does
-`PDA`). The
+`NDTM`, and a `DPDA` whose δ branches opens as an `NPDA`, so either name works. The
 deterministic ω-automata (`DBA`, `DcoBA`, `DPA`, `DWA`) are the exception: they refuse to
 run if two transitions from one state can read the same symbol.
+
+Files from older versions can also say `ITM`, a `TM` with `twoWayTape` on, or `PDA`, a
+`DPDA`. Both still open, and are saved under the new name.
 
 ### Finite automata
 
@@ -279,7 +280,7 @@ The others work the same way, with these differences:
 
 ### Turing machines
 
-`TM`, `NDTM`, `LBA` and `ITM` need `stackAlpha`, the tape alphabet Γ. It includes every
+`TM`, `NDTM` and `LBA` need `stackAlpha`, the tape alphabet Γ. It includes every
 symbol in `sigma`, the blank `⊔`, and any symbols the machine writes. Each transition reads
 the symbol under the head, writes `write` and moves `dir` (`"L"`, `"R"` or `"S"`):
 
@@ -291,8 +292,8 @@ the symbol under the head, writes `write` and moves `dir` (`"L"`, `"R"` or `"S"`
   `⊔`.
 - The machine **accepts as soon as it enters an accepting state**. It rejects when it stops
   in another state because no transition applies.
-- The tape is infinite to the right only, unless `config.twoWayTape` is `true`. An `ITM`'s
-  tape is always infinite in both directions.
+- The tape is infinite to the right only, unless `config.twoWayTape` is `true`, which makes
+  it infinite in both directions.
 - An `LBA`'s input sits between `⊢` and `⊣` (put both in `stackAlpha`). Moving past
   either marker rejects.
 
